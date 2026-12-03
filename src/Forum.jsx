@@ -8,7 +8,7 @@ import Footer from "./Footer"; // adjust path/name if yours differs
 const TYPES = ["All", "Product", "Platform", "Community"];
 
 const TYPE_STYLES = {
-  Product: "bg-blue-50 text-blue-700",
+  Product: "bg-[#E6EFFC] text-[#065698]",
   Platform: "bg-amber-50 text-amber-700",
   Community: "bg-green-50 text-green-700",
 };
@@ -102,11 +102,11 @@ export default function Announcements() {
         }}
       >
         <div className="mx-auto max-w-[1200px]">
-          <nav className="mb-4 text-sm text-[#0E2A4D]/70">
+          <nav className="mb-4 text-sm text-[#065698]/70">
             <Link to="/forum" className="hover:underline">Forum</Link> / Announcements
           </nav>
-          <h1 className="text-3xl font-bold text-[#0E2A4D] md:text-4xl">Announcements</h1>
-          <p className="mt-2 max-w-xl text-[#0E2A4D]/75">
+          <h1 className="text-3xl font-bold text-[#065698] md:text-4xl">Announcements</h1>
+          <p className="mt-2 max-w-xl text-[#065698]/75">
             Product news, platform updates and community notices from the Amsol team.
           </p>
         </div>
@@ -115,15 +115,15 @@ export default function Announcements() {
       <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 py-10">
         {/* Pinned announcement */}
         {pinned && (
-          <section className="rounded-3xl bg-[#0E2A4D] p-7 text-white md:p-10">
+          <section className="rounded-3xl bg-[#065698] p-7 text-white md:p-10">
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="rounded-full bg-[#F2A93B] px-3 py-1 font-bold text-[#16233A]">Pinned</span>
-              <span className="text-[#C9D6EA]">
+              <span className="text-[#DCE8F7]">
                 {pinned.type}, {fmt(pinned.date, { day: "numeric", month: "long", year: "numeric" })}
               </span>
             </div>
             <h2 className="mt-4 max-w-2xl text-2xl font-bold leading-tight md:text-3xl">{pinned.title}</h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#C9D6EA]">{pinned.summary}</p>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#DCE8F7]">{pinned.summary}</p>
           </section>
         )}
 
@@ -137,7 +137,7 @@ export default function Announcements() {
                   onClick={() => setType(t)}
                   className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
                     type === t
-                      ? "border-[#0E2A4D] bg-[#0E2A4D] text-white"
+                      ? "border-[#065698] bg-[#065698] text-white"
                       : "border-[#E4E9EF] bg-white text-slate-600 hover:bg-[#F6F8FB]"
                   }`}
                 >
@@ -168,7 +168,7 @@ export default function Announcements() {
                         </span>
                         <time dateTime={a.date}>{fmt(a.date, { day: "numeric", month: "short" })}</time>
                       </div>
-                      <h4 className="mt-2 text-lg font-semibold text-[#0E2A4D]">{a.title}</h4>
+                      <h4 className="mt-2 text-lg font-semibold text-[#065698]">{a.title}</h4>
                       <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-slate-600">{a.summary}</p>
                     </li>
                   ))}
@@ -179,10 +179,10 @@ export default function Announcements() {
 
           {/* Subscribe */}
           <aside className="h-fit rounded-3xl border border-[#E4E9EF] bg-[#F6F8FB] p-6 lg:sticky lg:top-24">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#0E2A4D] text-[#F2A93B]">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#065698] text-[#F2A93B]">
               <FiBell />
             </span>
-            <h3 className="mt-4 text-lg font-semibold text-[#0E2A4D]">Get updates by email</h3>
+            <h3 className="mt-4 text-lg font-semibold text-[#065698]">Get updates by email</h3>
             <p className="mt-1 text-sm text-slate-600">
               We send one short email when something important changes. No spam.
             </p>
@@ -199,7 +199,7 @@ export default function Announcements() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
                   aria-label="Email address"
-                  className="w-full rounded-xl border border-[#DDE3EA] bg-white px-4 py-2.5 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F2A93B]/60 focus:border-[#F2A93B]"
+                  className="w-full rounded-xl border border-[#DDE3EA] bg-white px-4 py-2.5 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#065698]/40 focus:border-[#065698]"
                 />
                 <button
                   type="submit"

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FaCheck, FaMinus, FaChevronDown, FaArrowRight, FaLockOpen, FaUserTie } from "react-icons/fa";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import ChatWidget from "./Chatwidget";
+import ChatWidget from "./ChatWidget";
 
 /* ------------------------------------------------------------------
    PLACEHOLDER PRICES (KES per month). Replace with your real pricing.
@@ -59,7 +59,7 @@ const fmt = (n) => new Intl.NumberFormat("en-KE").format(n);
 const Cell = ({ v }) =>
   v === true ? <FaCheck className="inline text-emerald-600" aria-label="Included" /> :
   v === false ? <FaMinus className="inline text-slate-300" aria-label="Not included" /> :
-  <span className="font-semibold text-[#0E2A4D]">{v}</span>;
+  <span className="font-semibold text-[#065698]">{v}</span>;
 
 const PricingPage = () => {
   const [yearly, setYearly] = useState(false);
@@ -70,34 +70,34 @@ const PricingPage = () => {
     <div className="pr-page w-full bg-white text-slate-900 overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-        .pr-page{font-family:'Inter',sans-serif}
+        .pr-page{font-family:'Inter',sans-serif;--brand:#065698;--brand-dark:#044274}
         .pr-wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
         .pr-h{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;color:#0F1B33}
         .pr-hero{background:radial-gradient(520px 340px at 66% 0%,#BFD5FF 0%,rgba(191,213,255,0) 70%),radial-gradient(420px 380px at 0% 74%,#F3E8D4 0%,rgba(243,232,212,0) 70%),linear-gradient(135deg,#E8F2FF,#DCEBFF);border-radius:0 0 64px 64px;padding-bottom:150px}
         @media(max-width:767px){.pr-hero{border-radius:0 0 32px 32px;padding-bottom:120px}}
-        .pr-badge{display:inline-flex;gap:8px;align-items:center;background:#D3E2FA;color:#1F5BFF;font-weight:700;font-size:11.5px;letter-spacing:.14em;padding:10px 16px;border-radius:999px;text-transform:uppercase}
+        .pr-badge{display:inline-flex;gap:8px;align-items:center;background:#D3E2FA;color:var(--brand);font-weight:700;font-size:11.5px;letter-spacing:.14em;padding:10px 16px;border-radius:999px;text-transform:uppercase}
         .pr-toggle{display:inline-flex;background:#fff;border:1px solid #E1E8F2;border-radius:999px;padding:5px;margin-top:32px}
         .pr-toggle button{font-size:14px;font-weight:600;padding:10px 22px;border-radius:999px;color:#5F6F85;transition:all .2s}
-        .pr-toggle button.on{background:#0E2A4D;color:#fff}
+        .pr-toggle button.on{background:var(--brand);color:#fff}
         .pr-toggle small{margin-left:6px;font-size:11px;color:#16A34A;font-weight:700}
         .pr-toggle button.on small{color:#9BE7B5}
         .pr-plans{margin-top:-110px;display:grid;gap:20px;position:relative}
         @media(min-width:900px){.pr-plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
         .pr-card{background:#fff;border:1px solid #E7EDF5;border-radius:24px;padding:30px;display:flex;flex-direction:column;box-shadow:0 18px 40px -26px rgba(15,27,51,.3);transition:transform .25s,box-shadow .25s}
         .pr-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(15,27,51,.35)}
-        .pr-card.pop{background:#0E2A4D;border-color:#0E2A4D;color:#fff}
-        .pr-tag{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;background:#E6EFFC;color:#1F5BFF}
+        .pr-card.pop{background:var(--brand);border-color:var(--brand);color:#fff}
+        .pr-tag{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;background:#E6EFFC;color:var(--brand)}
         .pop .pr-tag{background:#F2A93B;color:#16233A}
         .pr-price{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;line-height:1;margin-top:20px}
         .pr-price small{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:#7A8799;margin-left:4px}
-        .pop .pr-price small,.pop .pr-d{color:#B8C8DE}
+        .pop .pr-price small,.pop .pr-d{color:#DCE8F7}
         .pr-d{font-size:14px;color:#5F6F85;line-height:1.55;margin-top:12px;min-height:66px}
         .pr-list{margin:22px 0 28px;display:grid;gap:12px;flex:1}
         .pr-list li{display:flex;gap:10px;font-size:14px;line-height:1.4}
         .pr-list svg{color:#16A34A;margin-top:3px;flex-shrink:0}
         .pop .pr-list svg{color:#F2A93B}
-        .pr-btn{display:block;text-align:center;font-weight:600;font-size:15px;padding:15px 24px;border-radius:999px;background:#0E2A4D;color:#fff;transition:background .2s}
-        .pr-btn:hover{background:#0B233F}
+        .pr-btn{display:block;text-align:center;font-weight:600;font-size:15px;padding:15px 24px;border-radius:999px;background:var(--brand);color:#fff;transition:background .2s}
+        .pr-btn:hover{background:var(--brand-dark)}
         .pop .pr-btn{background:#F2A93B;color:#16233A}.pop .pr-btn:hover{background:#E39C2E}
         .pr-note{text-align:center;font-size:13px;color:#7A8799;margin-top:20px}
         .pr-sec{padding:72px 0}
@@ -156,7 +156,7 @@ const PricingPage = () => {
       <section className="pr-sec">
         <div className="pr-wrap grid md:grid-cols-2 gap-5">
           <div className="rounded-3xl bg-[#F6F8FB] p-8">
-            <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#E6EFFC] text-[#1F5BFF] mb-4"><FaLockOpen /></span>
+            <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#E6EFFC] text-[#065698] mb-4"><FaLockOpen /></span>
             <h3 className="pr-h text-xl font-bold mb-2">Unlock with AI</h3>
             <p className="text-slate-600 text-[15px] leading-relaxed">Add your job description, review AI-matched candidates who are already qualified, and unlock the ones you choose.</p>
           </div>
@@ -175,7 +175,7 @@ const PricingPage = () => {
           <div className="overflow-x-auto rounded-2xl border border-slate-100">
             <table className="w-full text-sm min-w-[620px]">
               <thead>
-                <tr className="bg-[#0E2A4D] text-white text-left">
+                <tr className="bg-[#065698] text-white text-left">
                   <th className="p-4 font-semibold">Feature</th>
                   {PLANS.map((p) => <th key={p.id} className="p-4 font-semibold text-center">{p.name}</th>)}
                 </tr>
@@ -212,9 +212,9 @@ const PricingPage = () => {
       {/* CTA */}
       <section className="pr-sec pt-0">
         <div className="pr-wrap">
-          <div className="bg-[#0E2A4D] rounded-3xl text-center px-6 py-16">
+          <div className="bg-[#065698] rounded-3xl text-center px-6 py-16">
             <h2 className="pr-h text-3xl md:text-4xl font-bold max-w-2xl mx-auto" style={{ color: "#fff" }}>Ready to meet your next hire?</h2>
-            <p className="text-[#C7D7EA] mt-4 max-w-lg mx-auto">Post a role, see your AI matches, and unlock the candidates you want today.</p>
+            <p className="text-[#E1ECF8] mt-4 max-w-lg mx-auto">Post a role, see your AI matches, and unlock the candidates you want today.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link to="/register?as=employer" className="bg-[#F2A93B] hover:bg-[#E39C2E] text-[#16233A] font-semibold px-7 py-4 rounded-full">Post a role</Link>
               <Link to="/" className="border border-white text-white font-semibold px-7 py-4 rounded-full hover:bg-white/10 inline-flex items-center gap-2">

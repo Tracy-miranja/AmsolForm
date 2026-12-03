@@ -90,7 +90,7 @@ export function normalizeCvData(raw = {}) {
         endDate: currentlyWorking ? "" : normalizeDate(w.endDate),
         currentlyWorking,
         responsibilities: arr(w.responsibilities).map(clean).filter(Boolean).slice(0, 8),
-        salary: clean(w.salary),
+        salary: clean(w.salary).replace(/[^\d.]/g, ""),
       };
     })
     .filter((w) => w.company || w.position);

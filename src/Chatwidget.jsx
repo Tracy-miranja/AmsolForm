@@ -8,11 +8,16 @@ import {
 /* Front-end chat widget. Replies are canned (see answer()), so messages are NOT delivered
    to anyone yet. To receive real messages, connect it to your backend or swap in a provider
    (Intercom, Tawk.to, Crisp), or rely on the WhatsApp button below.
-   Replace WHATSAPP_NUMBER (international format, no +) with your real number. */
+   Replace WHATSAPP_NUMBER (international format, no +) with your real number.
+
+   The floating button turns amber while it overlaps the page <footer>, so it stays visible
+   against the blue footer background. */
 const WHATSAPP_NUMBER = "254700000000";
+/* Link to the Amsol WhatsApp channel where job updates are shared. */
+const WHATSAPP_GROUP_URL = "https://whatsapp.com/channel/0029Vb7qNuSICVfloQr9Ol3x";
 
 const RESOURCES = [
-  [FaTag, "See pricing plans", "/pricing", "#E6EFFC", "#1F5BFF"],
+  [FaTag, "See pricing plans", "/pricing", "#E6EFFC", "#065698"],
   [FaBookOpen, "Career guide", "/blog", "#FDF0D9", "#C98418"],
   [FaGraduationCap, "Learn new skills", "/courses", "#E7F8EE", "#16A34A"],
 ];
@@ -39,11 +44,28 @@ const ChatWidget = () => {
   const [faqOpen, setFaqOpen] = useState(-1);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [onFooter, setOnFooter] = useState(false);
   const [msgs, setMsgs] = useState([{ from: "bot", text: "Welcome to Amsol! 👋 Is there anything we can help you with?" }]);
   const endRef = useRef(null);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, typing, thread]);
   useEffect(() => { if (open) setUnread(0); }, [open]);
+
+  // Detect when the floating button (20px from the bottom edge) overlaps the footer.
+  useEffect(() => {
+    const check = () => {
+      const footer = document.querySelector("footer");
+      if (!footer) return setOnFooter(false);
+      setOnFooter(footer.getBoundingClientRect().top < window.innerHeight - 20);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
 
   const send = (text) => {
     const t = text.trim();
@@ -59,14 +81,17 @@ const ChatWidget = () => {
   return (
     <>
       <style>{`
-        .cw-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#0E2A4D;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 14px 30px -10px rgba(14,42,77,.7);transition:transform .2s,background .2s}
-        .cw-btn:hover{transform:scale(1.07);background:#1b3d69}
-        .cw-dot{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:50%;background:#EF4444;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
-        .cw-panel{position:fixed;right:20px;bottom:92px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(640px,calc(100vh - 116px));background:#fff;border-radius:22px;box-shadow:0 28px 70px -20px rgba(10,20,35,.5);display:flex;flex-direction:column;overflow:hidden;font-family:'Inter',sans-serif;color:#0F1B33;transform-origin:bottom right;animation:cw-in .28s cubic-bezier(.2,.8,.2,1)}
+        .cw-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#065698;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 14px 30px -10px rgba(6,86,152,.7);transition:transform .2s,background .25s,color .25s,box-shadow .25s}
+        .cw-btn:hover{transform:scale(1.07);background:#044274}
+        /* Over the blue footer: switch to amber with a white ring so it stays visible */
+        .cw-btn.on-footer{background:#F2A93B;color:#16233A;box-shadow:0 0 0 3px #fff,0 14px 30px -10px rgba(0,0,0,.45)}
+        .cw-btn.on-footer:hover{background:#E39C2E}
+        .cw-dot{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:50%;background:#EF4444;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+        .cw-panel{position:fixed;right:20px;bottom:156px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(640px,calc(100vh - 180px));background:#fff;border-radius:22px;box-shadow:0 28px 70px -20px rgba(10,20,35,.5);display:flex;flex-direction:column;overflow:hidden;font-family:'Inter',sans-serif;color:#0F1B33;transform-origin:bottom right;animation:cw-in .28s cubic-bezier(.2,.8,.2,1)}
         @keyframes cw-in{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
         .cw-body{flex:1;overflow-y:auto;background:#F6F8FB}
-        .cw-top{background:linear-gradient(160deg,#0E2A4D,#27528f);color:#fff;padding:28px 24px 70px}
-        .cw-top small{opacity:.75;font-size:14px}.cw-top h3{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+        .cw-top{background:linear-gradient(160deg,#044274,#065698);color:#fff;padding:28px 24px 70px}
+        .cw-top small{opacity:.85;font-size:14px}.cw-top h3{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
         .cw-x{position:absolute;top:14px;right:14px;color:#fff;opacity:.85;font-size:16px}
         .cw-card{background:#fff;border-radius:16px;box-shadow:0 8px 24px -16px rgba(15,27,51,.35);margin:0 16px 14px;overflow:hidden}
         .cw-pull{margin-top:-52px;position:relative}
@@ -79,7 +104,7 @@ const ChatWidget = () => {
         .cw-chev{margin-left:auto;font-size:11px;color:#9AA7B8}
         .cw-tabs{display:flex;border-top:1px solid #E7EDF5;background:#fff}
         .cw-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 13px;font-size:12px;font-weight:600;color:#6B7686}
-        .cw-tabs button svg{font-size:19px}.cw-tabs button.on{color:#0E2A4D}
+        .cw-tabs button svg{font-size:19px}.cw-tabs button.on{color:#065698}
         .cw-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border-bottom:1px solid #E7EDF5;font-weight:700;font-size:15px}
         .cw-head small{display:block;font-weight:500;font-size:11.5px;color:#16A34A}
         .cw-av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#F2A93B;color:#16233A;font-weight:800;font-size:14px;flex-shrink:0}
@@ -87,22 +112,29 @@ const ChatWidget = () => {
         .cw-b{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;animation:cw-pop .25s ease}
         @keyframes cw-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
         .cw-b.bot{background:#fff;border:1px solid #E7EDF5;border-bottom-left-radius:4px;align-self:flex-start}
-        .cw-b.me{background:#0E2A4D;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-        .cw-b a{display:inline-block;margin-top:8px;font-weight:700;font-size:13px;color:#1F5BFF}
+        .cw-b.me{background:#065698;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+        .cw-b a{display:inline-block;margin-top:8px;font-weight:700;font-size:13px;color:#065698}
         .cw-typing{display:flex;gap:4px;padding:12px 14px}
         .cw-typing i{width:6px;height:6px;border-radius:50%;background:#9AA7B8;animation:cw-bounce 1s infinite}
         .cw-typing i:nth-child(2){animation-delay:.15s}.cw-typing i:nth-child(3){animation-delay:.3s}
         @keyframes cw-bounce{50%{transform:translateY(-4px);opacity:.5}}
         .cw-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
-        .cw-quick button{font-size:12.5px;font-weight:600;color:#1F5BFF;border:1px solid #BFD5FF;background:#fff;border-radius:999px;padding:7px 13px}
+        .cw-quick button{font-size:12.5px;font-weight:600;color:#065698;border:1px solid #BFD5FF;background:#fff;border-radius:999px;padding:7px 13px}
         .cw-quick button:hover{background:#E6EFFC}
         .cw-in{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #E7EDF5}
         .cw-in input{flex:1;border:1px solid #E1E8F2;border-radius:999px;padding:11px 16px;font-size:14px;outline:none}
-        .cw-in input:focus{border-color:#1F5BFF}
+        .cw-in input:focus{border-color:#065698}
         .cw-in button{width:42px;height:42px;border-radius:50%;background:#F2A93B;color:#16233A;display:grid;place-items:center}
         .cw-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 16px 16px;background:#25D366;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:12px}
+        /* Floating WhatsApp job-updates widget, stacked above the chat button */
+        .cw-wab{position:fixed;right:20px;bottom:88px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 14px 30px -10px rgba(18,140,74,.7);transition:transform .2s,background .2s,box-shadow .25s}
+        .cw-wab:hover{transform:scale(1.07);background:#1EBE5A}
+        .cw-wab.on-footer{box-shadow:0 0 0 3px #fff,0 14px 30px -10px rgba(0,0,0,.45)}
+        /* Label is always visible (sticky), not hover-only */
+        .cw-wab span{position:absolute;right:68px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#0F1B33;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(15,27,51,.45);border:1px solid #E1E8F2}
+        @media(max-width:380px){.cw-wab span{font-size:12px;padding:8px 11px}}
         .cw-faq p{padding:0 18px 14px;font-size:13.5px;line-height:1.6;color:#5F6F85}
-        @media(prefers-reduced-motion:reduce){.cw-panel,.cw-b,.cw-typing i{animation:none}}
+        @media(prefers-reduced-motion:reduce){.cw-panel,.cw-b,.cw-typing i{animation:none}.cw-btn{transition:none}}
       `}</style>
 
       {open && (
@@ -117,7 +149,7 @@ const ChatWidget = () => {
               <div className="cw-card cw-pull">
                 <h5>Hire with Amsol</h5>
                 <Link to="/register?as=employer" className="cw-row" onClick={() => setOpen(false)} style={{ alignItems: "flex-start" }}>
-                  <span className="cw-ic" style={{ background: "#0E2A4D", color: "#fff" }}><FaUserTie /></span>
+                  <span className="cw-ic" style={{ background: "#065698", color: "#fff" }}><FaUserTie /></span>
                   <span>Hire qualified candidates instantly
                     <p>Add your job description, let AI match you with qualified candidates, or opt for our recruitment team.</p></span>
                 </Link>
@@ -220,7 +252,22 @@ const ChatWidget = () => {
         </section>
       )}
 
-      <button className="cw-btn" onClick={() => setOpen(!open)} aria-label={open ? "Close chat" : "Open chat"}>
+      <a
+        className={`cw-wab ${onFooter ? "on-footer" : ""}`}
+        href={WHATSAPP_GROUP_URL}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Join our WhatsApp group for job updates"
+      >
+        <FaWhatsapp />
+        <span>Get job updates on WhatsApp</span>
+      </a>
+
+      <button
+        className={`cw-btn ${onFooter ? "on-footer" : ""}`}
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Close chat" : "Open chat"}
+      >
         {open ? <FaChevronDown /> : <FaRegCommentDots />}
         {!open && unread > 0 && <span className="cw-dot">{unread}</span>}
       </button>

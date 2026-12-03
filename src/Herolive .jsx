@@ -95,8 +95,8 @@ const HeroLive = () => {
   return (
     <section className="hx">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap');
-        .hx{--navy:#0E2A4D;--ink:#16233A;--amber:#F2A93B;--amber-dk:#C98614;--blue:#1F5BFF;--blue-dk:#1648D6;--muted:#5F6F86;--line:#E4E9EF;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+        .hx{--navy:#065698;--ink:#16233A;--amber:#F2A93B;--amber-dk:#C98614;--blue:#065698;--blue-dk:#044274;--muted:#5F6F86;--line:#E4E9EF;
             --ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.45,0,.25,1);
             position:relative;overflow:hidden;background:transparent;font-family:'Inter',system-ui,sans-serif;color:var(--ink)}
         .hx-wrap{position:relative;width:min(1240px,calc(100% - 48px));margin-inline:auto;display:grid;gap:64px;align-items:center;padding:72px 0 32px}
@@ -104,24 +104,24 @@ const HeroLive = () => {
 
         /* ── copy ── */
         .hx-badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;
-            font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--navy);box-shadow:0 6px 18px -12px rgba(14,42,77,.35)}
+            font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--navy);box-shadow:0 6px 18px -12px rgba(6,86,152,.35)}
         .hx-badge i{width:7px;height:7px;border-radius:50%;background:#16A34A;animation:hx-ping 1.8s ease-out infinite}
         @keyframes hx-ping{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 9px rgba(22,163,74,0)}}
-        .hx-h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(36px,5.2vw,62px);line-height:1.06;letter-spacing:-.02em;color:var(--navy);margin:26px 0 0}
-        .hx-h1 em{font-style:italic;font-weight:500;color:var(--amber-dk);position:relative;white-space:nowrap}
-        .hx-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.12em;background:var(--amber);opacity:.35;border-radius:99px}
+        .hx-h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(36px,5.2vw,62px);line-height:1.06;letter-spacing:-.025em;color:#0F1B33;margin:26px 0 0}
+        .hx-h1 em{font-style:normal;font-weight:700;color:var(--navy);position:relative;white-space:nowrap}
+        .hx-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.12em;background:var(--amber);opacity:.55;border-radius:99px}
         .hx-lead{margin:26px 0 0;max-width:520px;font-size:17.5px;line-height:1.7;color:var(--muted)}
         .hx-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
         .hx-btn,.hx-btn2{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-size:14.5px;font-weight:700;
             transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .3s ease,color .3s ease,border-color .3s ease}
-        .hx-btn{background:var(--blue);color:#fff;box-shadow:0 14px 28px -14px rgba(31,91,255,.75)}
-        .hx-btn:hover{background:var(--blue-dk);color:#fff;transform:translateY(-2px);box-shadow:0 18px 32px -14px rgba(31,91,255,.85)}
+        .hx-btn{background:var(--blue);color:#fff;box-shadow:0 14px 28px -14px rgba(6,86,152,.75)}
+        .hx-btn:hover{background:var(--blue-dk);color:#fff;transform:translateY(-2px);box-shadow:0 18px 32px -14px rgba(6,86,152,.85)}
         .hx-btn svg{font-size:11px;color:#fff;transition:transform .45s var(--ease)}.hx-btn:hover svg{transform:translateX(3px)}
-        .hx-btn2{background:transparent;color:var(--navy);border:1.5px solid rgba(14,42,77,.25)}
+        .hx-btn2{background:transparent;color:var(--navy);border:1.5px solid rgba(6,86,152,.35)}
         .hx-btn2:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
-        .hx-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:52px;padding-top:28px;border-top:1px solid rgba(14,42,77,.12)}
-        .hx-stat{padding:0 30px}.hx-stat:first-child{padding-left:0}.hx-stat+.hx-stat{border-left:1px solid rgba(14,42,77,.12)}
-        .hx-stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:600;color:var(--navy);letter-spacing:-.01em}
+        .hx-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:52px;padding-top:28px;border-top:1px solid rgba(6,86,152,.15)}
+        .hx-stat{padding:0 30px}.hx-stat:first-child{padding-left:0}.hx-stat+.hx-stat{border-left:1px solid rgba(6,86,152,.15)}
+        .hx-stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
         .hx-stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
 
         /* ── stage ── */
@@ -133,13 +133,13 @@ const HeroLive = () => {
         @keyframes hx-bob{from{transform:translate3d(0,-5px,0)}to{transform:translate3d(0,7px,0)}}
 
         .hx-card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(255,255,255,.7);background:#E8EEF7;
-            box-shadow:0 30px 50px -28px rgba(14,42,77,.55),0 2px 6px rgba(14,42,77,.08);transform:translateZ(0);isolation:isolate}
+            box-shadow:0 30px 50px -28px rgba(6,86,152,.55),0 2px 6px rgba(6,86,152,.08);transform:translateZ(0);isolation:isolate}
         .hx-face{position:absolute;inset:0;will-change:opacity;backface-visibility:hidden}
         .hx-face.in{animation:hx-face-in 1.1s var(--ease-io) both}
         .hx-face.out{animation:hx-face-out 1.1s var(--ease-io) both;pointer-events:none}
         @keyframes hx-face-in{from{opacity:0}to{opacity:1}}
         @keyframes hx-face-out{from{opacity:1}to{opacity:0}}
-        .hx-face::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,rgba(14,42,77,.82),rgba(14,42,77,0));pointer-events:none}
+        .hx-face::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,rgba(4,66,116,.85),rgba(4,66,116,0));pointer-events:none}
         .hx-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
         /* Focus pull: heavy -> medium -> light blur layers fade out in sequence.
@@ -152,9 +152,9 @@ const HeroLive = () => {
 
         .hx-info{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;color:#fff}
         .hx-info b{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em}
-        .hx-info span{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.78)}
+        .hx-info span{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.85)}
         .hx-glass{position:absolute;z-index:2;top:12px;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 11px;
-            background:rgba(255,255,255,.82);color:var(--navy);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 14px -8px rgba(14,42,77,.5)}
+            background:rgba(255,255,255,.82);color:var(--navy);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 14px -8px rgba(6,86,152,.5)}
         .hx-match{left:12px;animation:hx-pop .8s var(--ease) .5s both}
         .hx-match i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
         .hx-lock{right:12px;transform-origin:right center}
@@ -164,7 +164,7 @@ const HeroLive = () => {
         @keyframes hx-gone{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}
 
         .hx-ai{position:absolute;z-index:3;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
-            border:1px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:0 16px 32px -16px rgba(14,42,77,.4);font-size:13px;white-space:nowrap}
+            border:1px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:0 16px 32px -16px rgba(6,86,152,.4);font-size:13px;white-space:nowrap}
         .hx-ai i{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:hx-ping 1.8s ease-out infinite}
         .hx-ai b{color:var(--navy)}
         .hx-jobs{display:inline-grid;color:var(--muted)}
@@ -176,10 +176,10 @@ const HeroLive = () => {
 
         /* sliding toggle */
         .hx-team{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);background:var(--navy);border-radius:999px;padding:5px;
-            display:grid;grid-template-columns:1fr 1fr;font-size:12.5px;font-weight:700;box-shadow:0 18px 34px -14px rgba(14,42,77,.6)}
+            display:grid;grid-template-columns:1fr 1fr;font-size:12.5px;font-weight:700;box-shadow:0 18px 34px -14px rgba(6,86,152,.6)}
         .hx-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:var(--amber);
             transition:transform .7s var(--ease);will-change:transform}
-        .hx-team span.hx-opt{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;white-space:nowrap;color:#9FB4D0;transition:color .5s ease}
+        .hx-team span.hx-opt{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;white-space:nowrap;color:#D6E4F5;transition:color .5s ease}
         .hx-team span.hx-opt.on{color:var(--ink)}
 
         @media(max-width:640px){.hx-stat{padding:0 16px}.hx-stat b{font-size:24px}.hx-lead{font-size:16px}}

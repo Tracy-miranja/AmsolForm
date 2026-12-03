@@ -13,6 +13,7 @@ import profileCss from "./profile/shared/styles";
 import { API, API_ORIGIN } from "./profile/shared/api";
 import { PAGE_TITLES } from "./profile/shared/constants";
 import { getMissingRequired } from "./profile/shared/utils";
+import { defaultCurrencyFor } from "./profile/shared/currency";
 
 import useProfileData from "./profile/hooks/useProfileData";
 import useProfileSocket from "./profile/hooks/useProfileSocket";
@@ -171,7 +172,10 @@ const UserProfileDashboard = () => {
       <style>{profileCss}</style>
 
       {/* ── Modals ── */}
-      {showApply && <QuickApplyModal onClose={() => setShowApply(false)} savedCvName={profile?.savedCvName} />}
+      {showApply && (
+        <QuickApplyModal onClose={() => setShowApply(false)} savedCvName={profile?.savedCvName}
+          defaultCurrency={profile?.salaryCurrency || defaultCurrencyFor(profile?.nationality)} />
+      )}
       {generalApply && <GeneralApplyModal profile={profile} onClose={() => setGeneralApply(false)} />}
 
       {modal === "personal" && (

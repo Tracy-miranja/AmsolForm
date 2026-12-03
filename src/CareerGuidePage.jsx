@@ -7,7 +7,7 @@ import ChatWidget from "./ChatWidget";
 
 const CATEGORIES = ["All", "CVs & applications", "Interviews", "Salary & offers", "Career growth", "Remote work"];
 const COLORS = {
-  "CVs & applications": ["#E6EFFC", "#1F5BFF"],
+  "CVs & applications": ["#E6EFFC", "#065698"],
   "Interviews": ["#FDF0D9", "#C98418"],
   "Salary & offers": ["#E7F8EE", "#16A34A"],
   "Career growth": ["#F1EAFB", "#7C5CD6"],
@@ -86,22 +86,22 @@ const CareerGuidePage = () => {
     <div className="cg-page w-full bg-white text-slate-900 overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-        .cg-page{font-family:'Inter',sans-serif}
+        .cg-page{font-family:'Inter',sans-serif;--brand:#065698;--brand-dark:#044274}
         .cg-wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
         .cg-h{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;color:#0F1B33}
         .cg-hero{background:radial-gradient(520px 340px at 66% 0%,#BFD5FF 0%,rgba(191,213,255,0) 70%),radial-gradient(420px 380px at 0% 74%,#F3E8D4 0%,rgba(243,232,212,0) 70%),linear-gradient(135deg,#E8F2FF,#DCEBFF);border-radius:0 0 64px 64px;padding-bottom:64px}
         @media(max-width:767px){.cg-hero{border-radius:0 0 32px 32px;padding-bottom:40px}}
-        .cg-badge{display:inline-flex;background:#D3E2FA;color:#1F5BFF;font-weight:700;font-size:11.5px;letter-spacing:.14em;padding:10px 16px;border-radius:999px;text-transform:uppercase}
-        .cg-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E1E8F2;border-radius:999px;padding:6px 8px 6px 20px;max-width:520px;margin:30px auto 0;box-shadow:0 10px 26px -16px rgba(31,91,255,.35)}
+        .cg-badge{display:inline-flex;background:#D3E2FA;color:var(--brand);font-weight:700;font-size:11.5px;letter-spacing:.14em;padding:10px 16px;border-radius:999px;text-transform:uppercase}
+        .cg-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E1E8F2;border-radius:999px;padding:6px 8px 6px 20px;max-width:520px;margin:30px auto 0;box-shadow:0 10px 26px -16px rgba(6,86,152,.35)}
         .cg-search input{flex:1;min-width:0;outline:none;font-size:15px;padding:10px 0;background:transparent}
         .cg-search span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#F2A93B;color:#16233A}
         .cg-chips{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 28px}
         .cg-chips button{font-size:14px;font-weight:600;border:1px solid #E1E8F2;border-radius:999px;padding:9px 18px;color:#5F6F85;background:#fff;transition:all .15s}
-        .cg-chips button:hover{border-color:#0E2A4D;color:#0E2A4D}
-        .cg-chips button.on{background:#0E2A4D;border-color:#0E2A4D;color:#fff}
-        .cg-feat{display:grid;gap:0;background:#0E2A4D;border-radius:28px;overflow:hidden;margin-bottom:28px;color:#fff}
+        .cg-chips button:hover{border-color:var(--brand);color:var(--brand)}
+        .cg-chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+        .cg-feat{display:grid;gap:0;background:var(--brand);border-radius:28px;overflow:hidden;margin-bottom:28px;color:#fff}
         @media(min-width:860px){.cg-feat{grid-template-columns:1.1fr 1fr}}
-        .cg-feat-art{position:relative;min-height:240px;overflow:hidden;background:radial-gradient(300px 220px at 70% 20%,rgba(242,169,59,.55),transparent 70%),linear-gradient(135deg,#1F5BFF,#0E2A4D)}
+        .cg-feat-art{position:relative;min-height:240px;overflow:hidden;background:radial-gradient(300px 220px at 70% 20%,rgba(242,169,59,.55),transparent 70%),linear-gradient(135deg,var(--brand-dark),var(--brand))}
         .cg-feat-art img,.cg-feat-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
         .cg-feat-body{padding:36px}
         .cg-tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 12px}
@@ -145,9 +145,9 @@ const CareerGuidePage = () => {
           <Link to={`/blog/${featured.slug}`} className="cg-feat">
             <FeaturedMedia media={featured.media} />
             <div className="cg-feat-body">
-              <span className="cg-tag" style={{ background: "#F2A93B", color: "#16233A" }}>Featured</span>
+              <span className="cg-tag" style={{ background: "#F2A93B", color: "#065698" }}>Featured</span>
               <h2 className="cg-h mt-5 text-2xl md:text-3xl font-bold" style={{ color: "#fff" }}>{featured.title}</h2>
-              <p className="mt-4 text-[15px] leading-relaxed" style={{ color: "#B8C8DE" }}>{featured.desc}</p>
+              <p className="mt-4 text-[15px] leading-relaxed" style={{ color: "#DCE8F7" }}>{featured.desc}</p>
               <p className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#F2A93B" }}>
                 Read the guide <FaArrowRight className="text-sm" />
               </p>
@@ -179,9 +179,9 @@ const CareerGuidePage = () => {
           </div>
         )}
 
-        <div className="mt-16 bg-[#0E2A4D] rounded-3xl text-center px-6 py-14">
+        <div className="mt-16 bg-[#065698] rounded-3xl text-center px-6 py-14">
           <h2 className="cg-h text-3xl md:text-4xl font-bold max-w-2xl mx-auto" style={{ color: "#fff" }}>Ready to put it into practice?</h2>
-          <p className="mt-4 max-w-lg mx-auto" style={{ color: "#C7D7EA" }}>Create your profile and get matched to roles that fit your skills.</p>
+          <p className="mt-4 max-w-lg mx-auto" style={{ color: "#E1ECF8" }}>Create your profile and get matched to roles that fit your skills.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/register?as=jobseeker" className="bg-[#F2A93B] hover:bg-[#E39C2E] text-[#16233A] font-semibold px-7 py-4 rounded-full">Create my profile</Link>
             <Link to="/courses" className="border border-white text-white font-semibold px-7 py-4 rounded-full hover:bg-white/10 inline-flex items-center gap-2">

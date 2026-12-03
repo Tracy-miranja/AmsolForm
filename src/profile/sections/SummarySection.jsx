@@ -1,6 +1,7 @@
 import { Icon } from "../shared/Icons";
 import { API } from "../shared/api";
 import { SectionCard, GhostBtn, AddBtn, FL, EmptyRow } from "../shared/ui";
+import { formatMoney } from "../shared/currency";
 
 const pill = (bg, color) => ({ fontSize: 12, padding: "4px 10px", borderRadius: 99, background: bg, color, fontWeight: 500 });
 
@@ -20,7 +21,8 @@ export default function SummarySection({ profile, onEdit }) {
           <div className="flex flex-wrap gap-2">
             {profile?.positionApplied && <span style={pill("#e8f1fd", "#1a6edb")}>{profile.positionApplied}</span>}
             {profile?.highestEducationLevel && <span style={pill("#f0f0ff", "#6366f1")}>{profile.highestEducationLevel}</span>}
-            {profile?.salaryInfo && <span style={pill("#f0fdf4", "#16a34a")}>Salary: {profile.salaryInfo}</span>}
+            {profile?.salaryInfo && <span style={pill("#f0fdf4", "#16a34a")}>Salary: {formatMoney(profile.salaryInfo, profile.salaryCurrency)}</span>}
+            {profile?.expectedSalary && <span style={pill("#fff7ed", "#c2410c")}>Expected: {formatMoney(profile.expectedSalary, profile.expectedSalaryCurrency || profile.salaryCurrency)}</span>}
             {profile?.payslipAttachmentFileId && (
               <a href={`${API}/profile/payslip/${profile.payslipAttachmentFileId}`} target="_blank" rel="noopener noreferrer"
                 style={{ ...pill("#f0fdf4", "#16a34a"), display: "inline-flex", alignItems: "center", gap: 4, textDecoration: "none" }}>

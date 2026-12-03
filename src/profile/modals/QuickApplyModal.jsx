@@ -2,10 +2,13 @@ import { useRef, useState } from "react";
 import api, { API } from "../shared/api";
 import { Icon } from "../shared/Icons";
 import { MF, FL, Inp } from "../shared/ui";
+import CurrencyAmountInput from "../shared/CurrencyAmountInput";
+import { DEFAULT_CURRENCY } from "../shared/currency";
 
-export default function QuickApplyModal({ onClose, savedCvName }) {
+export default function QuickApplyModal({ onClose, savedCvName, defaultCurrency = DEFAULT_CURRENCY }) {
   const [position, setPosition] = useState("");
   const [salary, setSalary] = useState("");
+  const [currency, setCurrency] = useState(defaultCurrency);
   const [cvFile, setCvFile] = useState(null);
   const [useSaved, setUseSaved] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -24,6 +27,7 @@ export default function QuickApplyModal({ onClose, savedCvName }) {
       const fd = new FormData();
       fd.append("positionapplied", position);
       fd.append("salaryInfo", salary);
+      if (salary) fd.append("salaryCurrency", currency);
       if (!useSaved && cvFile) fd.append("cv", cvFile);
       await api.post(`${API}/applications`, fd);
       setSuccess(true);
@@ -58,7 +62,7 @@ export default function QuickApplyModal({ onClose, savedCvName }) {
               <Inp type="text" placeholder="e.g. Senior Accountant" value={position} onChange={(e) => setPosition(e.target.value)} />
             </MF>
             <MF label="Current Salary (optional)">
-              <Inp type="number" placeholder="e.g. 80000" value={salary} onChange={(e) => setSalary(e.target.value)} />
+              <CurrencyAmountInput numeric placeholder="e.g. 80000" amount={salary} currency={currency} onAmount={setSalary} onCurrency={setCurrency} />
             </MF>
             <div>
               <FL label="CV / Resume" />

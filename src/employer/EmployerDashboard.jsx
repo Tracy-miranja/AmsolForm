@@ -1,23 +1,23 @@
 import useEmployerDashboard from "./useEmployerDashboard";
+import ExpiryAlert from "./components/ExpiryAlert";
 import StatsOverview from "./components/StatsOverview";
-import TasksPanel from "./components/TasksPanel";
-import InterviewsPanel from "./components/InterviewsPanel";
+import CalendarPanel from "./components/CalendarPanel";
 import RecentJobs from "./components/RecentJobs";
+import SuggestedCandidates from "./components/SuggestedCandidates";
 
 const EmployerDashboard = () => {
-  const { stats, jobs, interviews, loading, error } = useEmployerDashboard();
+  const { stats, pipeline, jobs, interviews, suggestions, expiredJobs, loading, error } =
+    useEmployerDashboard();
 
   return (
     <>
       {error && <div className="ed-err">{error}</div>}
 
-      <div className="ed-grid">
-        <StatsOverview stats={stats} loading={loading} />
-        <TasksPanel />
-        <InterviewsPanel interviews={interviews} />
-      </div>
-
+      <ExpiryAlert jobs={expiredJobs} />
+      <StatsOverview stats={stats} pipeline={pipeline} loading={loading} />
+      <CalendarPanel interviews={interviews} />
       <RecentJobs jobs={jobs} loading={loading} />
+      <SuggestedCandidates candidates={suggestions} jobTitle={jobs[0]?.title} />
     </>
   );
 };

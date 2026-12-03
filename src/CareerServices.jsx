@@ -2,7 +2,14 @@
 // Optional image overrides (real photos/illustrations):
 //   <CareerServices images={{ hero: "/img/coach.png", linkedin: "/img/li.png", cv: "/img/cv.png", psychometric: "/img/test.png", advisor: "/img/advisor.png" }} />
 
-const BLUE = "#1a6edb", NAVY = "#0f2f6b", ORANGE = "#f26722", INK = "#1a1a2e", MUTED = "#6b6b82", LINE = "rgba(0,0,0,0.08)";
+/* ---------- Brand tokens (all blues derived from #065698) ---------- */
+const BLUE = "#065698";        // primary brand blue
+const NAVY = "#043659";        // hero background, deep accents
+const BLUE_MID = "#0a6dbd";    // illustration shapes
+const BLUE_LIGHT = "#4a9ad8";  // accents, bubbles, bars
+const BLUE_TINT = "#e6f0f8";   // soft backgrounds
+const BLUE_RING = "#8fc0e8";   // focus outline
+const ORANGE = "#f26722", INK = "#1a1a2e", MUTED = "#6b6b82", LINE = "rgba(0,0,0,0.08)";
 
 const css = `
 .cs-grid { display:grid; grid-template-columns:1.25fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; }
@@ -10,13 +17,13 @@ const css = `
 .cs-art { position:relative; flex:1 1 0; min-height:190px; margin:8px -28px 0; }
 .cs-art > svg, .cs-art > img { position:absolute; inset:0; width:100%; height:100%; }
 .cs-card { background:#fff; border:1px solid ${LINE}; border-radius:22px; padding:12px 12px 20px; display:flex; flex-direction:column; transition:border-color .18s; min-width:0; }
-.cs-card:hover { border-color:rgba(26,110,219,.4); }
+.cs-card:hover { border-color:rgba(6,86,152,.4); }
 .cs-band { border-radius:14px; height:118px; position:relative; flex-shrink:0; }
 .cs-band > svg, .cs-band > img { position:absolute; inset:0; width:100%; height:100%; }
 .cs-body { padding:0 10px; display:flex; flex-direction:column; flex:1; }
 .cs-ghost { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; border:1px solid ${LINE}; background:#fff; color:${INK}; font-size:13px; font-weight:600; cursor:pointer; }
 .cs-ghost:hover { border-color:${ORANGE}; }
-.cs-ghost:focus-visible, .cs-book:focus-visible { outline:3px solid #9cc2ff; outline-offset:2px; }
+.cs-ghost:focus-visible, .cs-book:focus-visible { outline:3px solid ${BLUE_RING}; outline-offset:2px; }
 .cs-book { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:999px; border:none; background:${ORANGE}; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
 .cs-book:hover { background:#dd5815; }
 @media (min-width:1700px){ .cs-hero{min-height:520px} }
@@ -31,19 +38,19 @@ const Arrow = () => (
 /* ---------- Hero illustration: coach + candidate, scales to the card ---------- */
 const InterviewArt = () => (
   <svg viewBox="0 0 440 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <circle cx="70" cy="70" r="6" fill="#4f8df0" opacity=".5" />
-    <circle cx="392" cy="150" r="9" fill="#4f8df0" opacity=".35" />
-    <rect x="18" y="60" width="44" height="60" rx="6" fill="#1a4a9e" />
-    <path d="M40 60v60M18 90h44" stroke="#0f2f6b" strokeWidth="3" />
+    <circle cx="70" cy="70" r="6" fill={BLUE_LIGHT} opacity=".5" />
+    <circle cx="392" cy="150" r="9" fill={BLUE_LIGHT} opacity=".35" />
+    <rect x="18" y="60" width="44" height="60" rx="6" fill={BLUE_MID} />
+    <path d="M40 60v60M18 90h44" stroke={NAVY} strokeWidth="3" />
     <g transform="translate(70 0)">
-      <circle cx="165" cy="136" r="104" fill="#1a4a9e" />
-      <circle cx="250" cy="58" r="22" fill="#f26722" />
+      <circle cx="165" cy="136" r="104" fill={BLUE_MID} />
+      <circle cx="250" cy="58" r="22" fill={ORANGE} />
       {/* coach */}
-      <rect x="48" y="110" width="64" height="70" rx="26" fill="#f26722" />
+      <rect x="48" y="110" width="64" height="70" rx="26" fill={ORANGE} />
       <circle cx="80" cy="84" r="20" fill="#f1c4a0" />
       <path d="M60 82a20 20 0 0 1 40 0q-20-10-40 0z" fill="#2a1a14" />
       {/* candidate */}
-      <rect x="186" y="116" width="62" height="64" rx="26" fill="#e8f1fd" />
+      <rect x="186" y="116" width="62" height="64" rx="26" fill={BLUE_TINT} />
       <circle cx="217" cy="92" r="19" fill="#b97d55" />
       <path d="M198 90a19 19 0 0 1 38 0q-19 8-38 0z" fill="#1c1210" />
       {/* bubbles */}
@@ -51,8 +58,8 @@ const InterviewArt = () => (
       <path d="M62 66l8 12 8-12z" fill="#fff" />
       <rect x="46" y="39" width="46" height="5" rx="2.5" fill="#c9d4e8" />
       <rect x="46" y="50" width="32" height="5" rx="2.5" fill="#c9d4e8" />
-      <rect x="168" y="36" width="70" height="34" rx="12" fill="#4f8df0" />
-      <path d="M196 70l6 11 6-11z" fill="#4f8df0" />
+      <rect x="168" y="36" width="70" height="34" rx="12" fill={BLUE_LIGHT} />
+      <path d="M196 70l6 11 6-11z" fill={BLUE_LIGHT} />
       <path d="M190 53l7 7 14-15" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* table */}
       <rect x="22" y="176" width="256" height="12" rx="4" fill="#f3e3c8" />
@@ -74,9 +81,9 @@ const LinkedInArt = () => (
     <path d="M80 42a16 16 0 0 1 32 0q-16-8-32 0z" fill="#2a1a14" />
     <rect x="120" y="50" width="70" height="7" rx="3.5" fill={INK} opacity=".85" />
     <rect x="120" y="62" width="96" height="5" rx="2.5" fill="#c9d4e8" />
-    <rect x="78" y="80" width="40" height="13" rx="6.5" fill="#e8f1fd" />
-    <rect x="124" y="80" width="48" height="13" rx="6.5" fill="#e8f1fd" />
-    <rect x="178" y="80" width="40" height="13" rx="6.5" fill="#e8f1fd" />
+    <rect x="78" y="80" width="40" height="13" rx="6.5" fill={BLUE_TINT} />
+    <rect x="124" y="80" width="48" height="13" rx="6.5" fill={BLUE_TINT} />
+    <rect x="178" y="80" width="40" height="13" rx="6.5" fill={BLUE_TINT} />
     <circle cx="232" cy="22" r="14" fill="#fff" stroke={BLUE} strokeWidth="2" />
     <text x="232" y="27" textAnchor="middle" fontSize="13" fontWeight="700" fill={BLUE} fontFamily="DM Sans, sans-serif">in</text>
   </svg>
@@ -112,8 +119,8 @@ const TestArt = () => (
     ))}
     <rect x="94" y="88" width="52" height="10" rx="5" fill={ORANGE} />
     <rect x="178" y="22" width="76" height="76" rx="10" fill={NAVY} />
-    <rect x="190" y="62" width="11" height="22" rx="2" fill="#4f8df0" />
-    <rect x="207" y="48" width="11" height="36" rx="2" fill="#4f8df0" />
+    <rect x="190" y="62" width="11" height="22" rx="2" fill={BLUE_LIGHT} />
+    <rect x="207" y="48" width="11" height="36" rx="2" fill={BLUE_LIGHT} />
     <rect x="224" y="38" width="11" height="46" rx="2" fill={ORANGE} />
     <path d="M190 86h54" stroke="#fff" strokeOpacity=".35" strokeWidth="2" />
   </svg>
@@ -135,10 +142,10 @@ const AdvisorArt = () => (
 );
 
 const SERVICES = [
-  { id: "linkedin", key: "linkedin", title: "LinkedIn Profile Revamp", desc: "Keyword-optimised headline, about section and experience, built to attract recruiters.", cta: "Revamp my profile", bg: "#e8f1fd", Art: LinkedInArt },
+  { id: "linkedin", key: "linkedin", title: "LinkedIn Profile Revamp", desc: "Keyword-optimised headline, about section and experience, built to attract recruiters.", cta: "Revamp my profile", bg: BLUE_TINT, Art: LinkedInArt },
   { id: "cv", key: "cv", title: "CV Revamp", desc: "An ATS-friendly rewrite of your CV that highlights impact, not just duties.", cta: "Revamp my CV", bg: "#fff0e6", Art: CvArt },
-  { id: "psychometric", key: "psychometric", title: "Psychometric Test Practice", desc: "Aptitude and personality tests with a full scored report and improvement tips.", cta: "Start practice test", bg: "#e8edf7", Art: TestArt },
-  { id: "advisor", key: "advisor", title: "Not sure where to start?", desc: "Chat with a career advisor and build your plan.", cta: "Talk to an advisor", bg: "#eaf1fb", Art: AdvisorArt, soft: true },
+  { id: "psychometric", key: "psychometric", title: "Psychometric Test Practice", desc: "Aptitude and personality tests with a full scored report and improvement tips.", cta: "Start practice test", bg: BLUE_TINT, Art: TestArt },
+  { id: "advisor", key: "advisor", title: "Not sure where to start?", desc: "Chat with a career advisor and build your plan.", cta: "Talk to an advisor", bg: BLUE_TINT, Art: AdvisorArt, soft: true },
 ];
 
 const Check = () => (
@@ -186,7 +193,7 @@ export default function CareerServices({ onSelect, onSeeAll, images = {} }) {
             <div className="cs-body">
               <div style={{ fontSize: 15.5, fontWeight: 650, marginTop: 16 }}>{title}</div>
               <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.55, margin: "8px 0 16px" }}>{desc}</p>
-              <button className="cs-ghost" style={soft ? { background: "#e8edf7", border: "none" } : undefined} onClick={() => pick(id)}>
+              <button className="cs-ghost" style={soft ? { background: BLUE_TINT, border: "none" } : undefined} onClick={() => pick(id)}>
                 {cta} <span style={{ color: soft ? INK : ORANGE, display: "flex" }}><Arrow /></span>
               </button>
             </div>

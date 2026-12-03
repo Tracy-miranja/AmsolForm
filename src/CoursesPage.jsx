@@ -15,7 +15,7 @@ import ChatWidget from "./ChatWidget";
    labels with your real catalogue. Each card links to /courses/<id>; create that route
    (or load courses from your API) when course pages are ready. */
 const CATEGORIES = {
-  "Technology": ["#E6EFFC", "#1F5BFF"],
+  "Technology": ["#E6EFFC", "#065698"],
   "Business": ["#FDF0D9", "#C98418"],
   "Finance": ["#E7F8EE", "#16A34A"],
   "HR & People": ["#F1EAFB", "#7C5CD6"],
@@ -57,21 +57,21 @@ const CoursesPage = () => {
     <div className="co-page w-full bg-white text-slate-900 overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-        .co-page{font-family:'Inter',sans-serif}
+        .co-page{font-family:'Inter',sans-serif;--brand:#065698;--brand-dark:#044274}
         .co-wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
         .co-h{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;color:#0F1B33}
         .co-hero{background:radial-gradient(520px 340px at 66% 0%,#BFD5FF 0%,rgba(191,213,255,0) 70%),radial-gradient(420px 380px at 0% 74%,#F3E8D4 0%,rgba(243,232,212,0) 70%),linear-gradient(135deg,#E8F2FF,#DCEBFF);border-radius:0 0 64px 64px;padding-bottom:64px}
         @media(max-width:767px){.co-hero{border-radius:0 0 32px 32px;padding-bottom:40px}}
-        .co-badge{display:inline-flex;background:#D3E2FA;color:#1F5BFF;font-weight:700;font-size:11.5px;letter-spacing:.14em;padding:10px 16px;border-radius:999px;text-transform:uppercase}
-        .co-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E1E8F2;border-radius:999px;padding:6px 8px 6px 20px;max-width:520px;margin:30px auto 0;box-shadow:0 10px 26px -16px rgba(31,91,255,.35)}
+        .co-badge{display:inline-flex;background:#D3E2FA;color:var(--brand);font-weight:700;font-size:11.5px;letter-spacing:.14em;padding:10px 16px;border-radius:999px;text-transform:uppercase}
+        .co-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E1E8F2;border-radius:999px;padding:6px 8px 6px 20px;max-width:520px;margin:30px auto 0;box-shadow:0 10px 26px -16px rgba(6,86,152,.35)}
         .co-search input{flex:1;min-width:0;outline:none;font-size:15px;padding:10px 0;background:transparent}
         .co-search span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#F2A93B;color:#16233A}
         .co-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:40px 0 28px}
         .co-chips{display:flex;flex-wrap:wrap;gap:10px}
         .co-chips button{font-size:14px;font-weight:600;border:1px solid #E1E8F2;border-radius:999px;padding:9px 18px;color:#5F6F85;background:#fff;transition:all .15s}
-        .co-chips button:hover{border-color:#0E2A4D;color:#0E2A4D}
-        .co-chips button.on{background:#0E2A4D;border-color:#0E2A4D;color:#fff}
-        .co-sel{border:1px solid #E1E8F2;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:#0E2A4D;background:#fff;outline:none}
+        .co-chips button:hover{border-color:var(--brand);color:var(--brand)}
+        .co-chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+        .co-sel{border:1px solid #E1E8F2;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--brand);background:#fff;outline:none}
         .co-grid{display:grid;gap:22px}
         @media(min-width:640px){.co-grid{grid-template-columns:repeat(2,1fr)}}
         @media(min-width:980px){.co-grid{grid-template-columns:repeat(3,1fr)}}
@@ -91,7 +91,7 @@ const CoursesPage = () => {
         .co-path{background:#F6F8FB;border-radius:22px;padding:26px}
         .co-path ol{margin-top:18px;display:grid;gap:12px;counter-reset:s}
         .co-path li{counter-increment:s;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;color:#0F1B33}
-        .co-path li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0E2A4D;color:#fff;font-size:12px;flex-shrink:0}
+        .co-path li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;flex-shrink:0}
         @media(prefers-reduced-motion:reduce){.co-card{transition:none}}
       `}</style>
 
@@ -159,7 +159,7 @@ const CoursesPage = () => {
         )}
 
         <div className="mt-20">
-          <p className="text-sm font-semibold text-[#0E2A4D] mb-1">Learning paths</p>
+          <p className="text-sm font-semibold text-[#065698] mb-1">Learning paths</p>
           <h2 className="co-h text-3xl md:text-4xl font-bold mb-8">Not sure where to start?</h2>
           <div className="grid md:grid-cols-3 gap-5">
             {PATHS.map((p) => (
@@ -171,9 +171,9 @@ const CoursesPage = () => {
           </div>
         </div>
 
-        <div className="mt-16 bg-[#0E2A4D] rounded-3xl text-center px-6 py-14">
+        <div className="mt-16 bg-[#065698] rounded-3xl text-center px-6 py-14">
           <h2 className="co-h text-3xl md:text-4xl font-bold max-w-2xl mx-auto" style={{ color: "#fff" }}>Learn it. Then get hired for it.</h2>
-          <p className="mt-4 max-w-lg mx-auto" style={{ color: "#C7D7EA" }}>Add your new skills to your profile and get matched to roles that need them.</p>
+          <p className="mt-4 max-w-lg mx-auto" style={{ color: "#E1ECF8" }}>Add your new skills to your profile and get matched to roles that need them.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/register?as=jobseeker" className="bg-[#F2A93B] hover:bg-[#E39C2E] text-[#16233A] font-semibold px-7 py-4 rounded-full">Create my profile</Link>
             <Link to="/blog" className="border border-white text-white font-semibold px-7 py-4 rounded-full hover:bg-white/10 inline-flex items-center gap-2">

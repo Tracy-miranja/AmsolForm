@@ -11,6 +11,8 @@ import heroImage from "./assets/amsol-career-portrait.jpg";
 import logo from "./assets/Amsollogo.png";
 import { getSession, homeFor, saveSession } from "./employer/employerAuth";
 
+const HEADING_FONT = { fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-0.025em" };
+
 const Auth = ({ isLogin = true, onSuccess, onError }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -121,12 +123,19 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
     }, 600);
   };
 
+  const inputBase =
+    "w-full rounded-lg border border-[#DDE3EA] bg-white px-4 py-2.5 text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#065698]/40 focus:border-[#065698]";
+
   return (
-    <div className="min-h-screen grid lg:grid-cols-[1.05fr_1fr] bg-[#FAF7F1]">
+    <div
+      className="min-h-screen grid lg:grid-cols-[1.05fr_1fr] bg-[#F6F8FB]"
+      style={{ fontFamily: "'Inter', sans-serif" }}
+    >
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');`}</style>
       <Toaster />
 
       {/* Hero panel — hidden on small screens, shown from lg up */}
-      <div className="relative hidden lg:flex flex-col justify-between overflow-hidden px-14 py-12 text-[#EFE9DD]">
+      <div className="relative hidden lg:flex flex-col justify-between overflow-hidden px-14 py-12 text-white">
         {/* Photo background */}
         <div
           className="absolute inset-0"
@@ -136,22 +145,22 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
             backgroundPosition: "center",
           }}
         />
-        {/* Navy overlay: lighter over the window on the right, darker on the left and along the bottom for text contrast */}
+        {/* Brand overlay: lighter over the window on the right, darker on the left and along the bottom for text contrast */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage: `
               linear-gradient(90deg,
-                rgba(10, 28, 52, 0.94) 0%,
-                rgba(14, 42, 77, 0.82) 30%,
-                rgba(14, 42, 77, 0.35) 58%,
-                rgba(14, 42, 77, 0.06) 82%,
-                rgba(14, 42, 77, 0) 100%),
+                rgba(4, 66, 116, 0.94) 0%,
+                rgba(6, 86, 152, 0.82) 30%,
+                rgba(6, 86, 152, 0.35) 58%,
+                rgba(6, 86, 152, 0.06) 82%,
+                rgba(6, 86, 152, 0) 100%),
               linear-gradient(180deg,
-                rgba(14, 42, 77, 0) 0%,
-                rgba(14, 42, 77, 0) 45%,
-                rgba(10, 28, 52, 0.55) 78%,
-                rgba(10, 28, 52, 0.85) 100%)
+                rgba(6, 86, 152, 0) 0%,
+                rgba(6, 86, 152, 0) 45%,
+                rgba(4, 66, 116, 0.55) 78%,
+                rgba(4, 66, 116, 0.85) 100%)
             `,
           }}
         />
@@ -161,67 +170,64 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
           <Link to="/" className="shrink-0 rounded-xl px-2.5 py-1.5">
             <img src={logo} alt="Amsol" className="w-[110px]" />
           </Link>
-          <span className="font-medium tracking-wide text-[#ffff]">|</span>
-          <span className="ml-1 rounded-full border border-[#2C4A78] px-2 py-0.5 text-[10px] tracking-wide text-[#C9D6EA]">
+          <span className="font-medium tracking-wide text-white">|</span>
+          <span className="ml-1 rounded-full border border-white/40 px-2 py-0.5 text-[10px] tracking-wide text-[#DCE8F7]">
             JOBS
           </span>
         </div>
 
         <div className="relative max-w-md">
-          <p className="flex items-center gap-2 text-sm text-[#E3A857]">
-            <span className="h-px w-6 bg-[#E3A857]" />
+          <p className="flex items-center gap-2 text-sm text-[#F2A93B]">
+            <span className="h-px w-6 bg-[#F2A93B]" />
             {isLogin ? "Welcome back" : "Join the roster"}
           </p>
           <h1
-            className="mt-4 text-[2.75rem] leading-[1.05] font-bold text-[#ffff]"
-            style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+            className="mt-4 text-[2.75rem] leading-[1.05] font-bold text-white"
+            style={HEADING_FONT}
           >
             {isLogin
               ? "Good work starts with showing up."
               : "Where care teams find their next shift."}
           </h1>
-          <p className="mt-5 text-[15px] leading-relaxed text-[#C9D6EA]">
+          <p className="mt-5 text-[15px] leading-relaxed text-[#DCE8F7]">
             {isLogin
               ? "Sign in to pick up your saved applications, track interviews, and see new roles matched to you."
               : "One profile gets you in front of hiring teams looking for nurses and healthcare staff, ready when you are."}
           </p>
 
-          <div className="mt-8 flex gap-8 border-t border-[#1E3A63] pt-6 text-[#EFE9DD]">
+          <div className="mt-8 flex gap-8 border-t border-white/25 pt-6 text-white">
             <div>
-              <p className="text-2xl font-semibold">3.1k+</p>
-              <p className="text-xs text-[#8FA3C2]">Open roles</p>
+              <p className="text-2xl font-semibold" style={HEADING_FONT}>3.1k+</p>
+              <p className="text-xs text-[#DCE8F7]">Open roles</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold">600+</p>
-              <p className="text-xs text-[#8FA3C2]">Hiring teams</p>
+              <p className="text-2xl font-semibold" style={HEADING_FONT}>600+</p>
+              <p className="text-xs text-[#DCE8F7]">Hiring teams</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold">88%</p>
-              <p className="text-xs text-[#8FA3C2]">Reply rate</p>
+              <p className="text-2xl font-semibold" style={HEADING_FONT}>88%</p>
+              <p className="text-xs text-[#DCE8F7]">Reply rate</p>
             </div>
           </div>
         </div>
 
-        <p className="relative text-xs text-[#8FA3C2]">
+        <p className="relative text-xs text-[#DCE8F7]">
           © {new Date().getFullYear()} Amsol. All rights reserved.
         </p>
       </div>
 
       {/* Form panel */}
-      <div className="flex items-center justify-center px-6 py-12 sm:px-10 bg-[#ffff]">
+      <div className="flex items-center justify-center px-6 py-12 sm:px-10 bg-white">
         <div className="w-full max-w-sm">
           {/* Brand mark shown on mobile only, since the hero panel is hidden there */}
           <Link to="/" className="mb-8 flex items-center gap-2 lg:hidden">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#0E2A4D] text-sm font-bold text-[#E3A857]">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#065698] text-sm font-bold text-[#F2A93B]">
               A
             </span>
-            <span className="font-medium tracking-wide text-[#0E2A4D]">Amsol</span>
+            <span className="font-medium tracking-wide text-[#065698]">Amsol</span>
           </Link>
 
-          <h2
-            className="text-[1.9rem] text-[#0E2A4D]"
-            style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-          >
+          <h2 className="text-[1.9rem] font-bold text-[#0F1B33]" style={HEADING_FONT}>
             {isLogin ? "Sign in" : "Create your account"}
           </h2>
           <p className="mt-2 text-sm text-[#5C6864]">
@@ -233,16 +239,16 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
           <button
             type="button"
             onClick={handleGoogleAuth}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-[#DDD6C7] bg-white py-2.5 text-sm font-medium text-[#0E2A4D] transition hover:bg-[#F4F0E6]"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-[#DDE3EA] bg-white py-2.5 text-sm font-medium text-[#065698] transition hover:bg-[#F6F8FB]"
           >
             <FcGoogle className="text-lg" />
             Continue with Google
           </button>
 
           <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-wide text-[#A8ACA3]">
-            <span className="h-px flex-1 bg-[#E3DED0]" />
+            <span className="h-px flex-1 bg-[#E4E9EF]" />
             or use email
-            <span className="h-px flex-1 bg-[#E3DED0]" />
+            <span className="h-px flex-1 bg-[#E4E9EF]" />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -258,7 +264,7 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="e.g. John Doe"
                     required
-                    className="w-full rounded-lg border border-[#DDD6C7] bg-white px-4 py-2.5 text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 focus:border-[#E3A857]"
+                    className={inputBase}
                   />
                 </div>
 
@@ -270,9 +276,9 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-[#DDD6C7] bg-white px-4 py-2.5 text-[#1C2321] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 focus:border-[#E3A857]"
+                    className={inputBase}
                   >
-                    <option value="nurse">Employee: Nurse</option>
+                    {/* <option value="nurse">Employee: Nurse</option> */}
                     <option value="job applicant">Employee: Other roles</option>
                     <option value="employer">Employer</option>
                   </select>
@@ -290,7 +296,7 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
                 required
-                className="w-full rounded-lg border border-[#DDD6C7] bg-white px-4 py-2.5 text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 focus:border-[#E3A857]"
+                className={inputBase}
               />
             </div>
 
@@ -300,7 +306,7 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                 {isLogin && (
                   <Link
                     to="/forgetPassword"
-                    className="text-xs font-medium text-[#0E2A4D] underline-offset-2 hover:underline"
+                    className="text-xs font-medium text-[#065698] underline-offset-2 hover:underline"
                   >
                     Forgot password?
                   </Link>
@@ -313,7 +319,7 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   required
-                  className="w-full rounded-lg border border-[#DDD6C7] bg-white px-4 py-2.5 pr-11 text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 focus:border-[#E3A857]"
+                  className={`${inputBase} pr-11`}
                 />
                 <button
                   type="button"
@@ -338,7 +344,7 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter your password"
                     required
-                    className="w-full rounded-lg border border-[#DDD6C7] bg-white px-4 py-2.5 pr-11 text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 focus:border-[#E3A857]"
+                    className={`${inputBase} pr-11`}
                   />
                   <button
                     type="button"
@@ -359,15 +365,15 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                   checked={agreeToTerms}
                   onChange={(e) => setAgreeToTerms(e.target.checked)}
                   required
-                  className="mt-0.5 h-4 w-4 rounded border-[#DDD6C7] text-[#0E2A4D] focus:ring-[#E3A857]"
+                  className="mt-0.5 h-4 w-4 rounded border-[#DDE3EA] text-[#065698] focus:ring-[#065698]"
                 />
                 <span>
                   I agree to the{" "}
-                  <Link to="/terms" className="font-medium text-[#0E2A4D] underline">
+                  <Link to="/terms" className="font-medium text-[#065698] underline">
                     Terms
                   </Link>{" "}
                   and{" "}
-                  <Link to="/privacy" className="font-medium text-[#0E2A4D] underline">
+                  <Link to="/privacy" className="font-medium text-[#065698] underline">
                     Privacy Policy
                   </Link>
                   .
@@ -378,7 +384,7 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#0E2A4D] py-2.5 font-medium text-[#F4F0E6] transition hover:bg-[#0A2140] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#065698] py-2.5 font-medium text-white transition hover:bg-[#044274] focus:outline-none focus:ring-2 focus:ring-[#065698]/40 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Loading..." : isLogin ? "Sign in" : "Create account"}
               {!loading && <FiArrowRight className="text-base" />}
@@ -390,10 +396,10 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
               <button
                 type="button"
                 onClick={() => setShowHelp((v) => !v)}
-                className="flex w-full items-center justify-between rounded-lg border border-[#DDD6C7] bg-white px-4 py-3 text-sm font-medium text-[#0E2A4D] transition hover:bg-[#F4F0E6]"
+                className="flex w-full items-center justify-between rounded-lg border border-[#DDE3EA] bg-white px-4 py-3 text-sm font-medium text-[#065698] transition hover:bg-[#F6F8FB]"
               >
                 <span className="flex items-center gap-2">
-                  <HiOutlineSparkles className="text-[#E3A857]" />
+                  <HiOutlineSparkles className="text-[#F2A93B]" />
                   Trouble signing in?
                 </span>
                 <span className="text-[10px] uppercase tracking-wide text-[#8B9490]">
@@ -402,8 +408,8 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
               </button>
 
               {showHelp && (
-                <div className="mt-2 rounded-lg border border-[#DDD6C7] bg-white p-4">
-                  <p className="text-sm font-medium text-[#0E2A4D]">What's going wrong?</p>
+                <div className="mt-2 rounded-lg border border-[#DDE3EA] bg-white p-4">
+                  <p className="text-sm font-medium text-[#065698]">What's going wrong?</p>
                   <p className="mt-1 text-xs text-[#8B9490]">
                     Describe what happens. Never include your password or security code.
                   </p>
@@ -412,27 +418,27 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
                     onChange={(e) => setHelpMessage(e.target.value)}
                     placeholder="e.g. I reset my password, but the new one is still rejected."
                     rows={3}
-                    className="mt-3 w-full resize-none rounded-lg border border-[#DDD6C7] bg-[#FAF7F1] px-3 py-2 text-sm text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#E3A857]/60 focus:border-[#E3A857]"
+                    className="mt-3 w-full resize-none rounded-lg border border-[#DDE3EA] bg-[#F6F8FB] px-3 py-2 text-sm text-[#1C2321] placeholder:text-[#A8ACA3] focus:outline-none focus:ring-2 focus:ring-[#065698]/40 focus:border-[#065698]"
                   />
                   <button
                     type="button"
                     onClick={handleGetGuidance}
                     disabled={guidanceLoading}
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#0E2A4D] py-2.5 text-sm font-medium text-[#F4F0E6] transition hover:bg-[#0A2140] disabled:opacity-60"
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#065698] py-2.5 text-sm font-medium text-white transition hover:bg-[#044274] disabled:opacity-60"
                   >
                     <FiSearch />
                     {guidanceLoading ? "Getting guidance..." : "Get tailored guidance"}
                   </button>
 
                   {guidance && (
-                    <div className="mt-4 rounded-lg bg-[#F4F0E6] p-3">
+                    <div className="mt-4 rounded-lg bg-[#F6F8FB] p-3">
                       <p className="text-xs font-medium uppercase tracking-wide text-[#8B9490]">
                         Suggested next steps
                       </p>
                       <ol className="mt-2 space-y-1.5 text-sm text-[#33403B]">
                         {guidance.map((step, i) => (
                           <li key={i} className="flex gap-2">
-                            <span className="font-medium text-[#0E2A4D]">{i + 1}.</span>
+                            <span className="font-medium text-[#065698]">{i + 1}.</span>
                             {step}
                           </li>
                         ))}
@@ -448,14 +454,14 @@ const Auth = ({ isLogin = true, onSuccess, onError }) => {
             {isLogin ? (
               <>
                 New here?{" "}
-                <Link to="/register" className="font-medium text-[#0E2A4D] underline">
+                <Link to="/register" className="font-medium text-[#065698] underline">
                   Create an account
                 </Link>
               </>
             ) : (
               <>
                 Already have an account?{" "}
-                <Link to="/auth" className="font-medium text-[#0E2A4D] underline">
+                <Link to="/auth" className="font-medium text-[#065698] underline">
                   Sign in
                 </Link>
               </>

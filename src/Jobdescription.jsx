@@ -1,6 +1,10 @@
 // Turns a job's HTML description into tidy sections, paragraphs and bullet lists.
 // Used by the public job page (the Dashboard has its own copy of the same logic).
 
+// Brand tokens (derived from #065698; keep in sync with the other components)
+const BLUE = "#065698";
+const BLUE_TINT = "#e6f0f8";
+
 const decodeHtmlEntities = (str) => {
   if (!str) return "";
   const t = document.createElement("textarea");
@@ -82,7 +86,7 @@ const Chunks = ({ chunks }) => (
         <ul key={idx} style={{ margin: idx === 0 ? "6px 0 0" : "12px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
           {c.items.map((item, j) => (
             <li key={j} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-              <span style={{ flexShrink: 0, width: 18, height: 18, borderRadius: "50%", background: "#e8f1fd", color: "#1a6edb", display: "flex", alignItems: "center", justifyContent: "center", marginTop: 1, fontSize: 10 }}>›</span>
+              <span style={{ flexShrink: 0, width: 18, height: 18, borderRadius: "50%", background: BLUE_TINT, color: BLUE, display: "flex", alignItems: "center", justifyContent: "center", marginTop: 1, fontSize: 10 }}>›</span>
               <span style={{ fontSize: 13, color: "#3a3a52", lineHeight: 1.65 }}>{item}</span>
             </li>
           ))}

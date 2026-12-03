@@ -14,7 +14,7 @@ const UpdateCV = () => {
   // Fetch user ID from cookie-stored session
 const fetchUserId = async () => {
   try {
-    const response = await axios.get("http://localhost:5000api/users/me", {
+    const response = await axios.get("http://localhost:5001/api/users/me", {
       withCredentials: true, // Ensure cookies are sent with the request
     });
 
@@ -49,7 +49,7 @@ const fetchUserId = async () => {
 
     try {
       const response = await axios.put(
-        `http://localhost:5000api/users/${userId}/cv`,
+        `http://localhost:5001/api/users/${userId}/cv`,
         formData,
         {
           headers: {
@@ -70,7 +70,7 @@ const fetchUserId = async () => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:5000api/auth/login", {
+      const response = await axios.post("http://localhost:5001/api/auth/login", {
         email,
         password,
       }, { withCredentials: true });

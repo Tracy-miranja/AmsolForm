@@ -21,12 +21,12 @@ const Sidebar = ({ user = {}, onUpdateProfilePicture, onUpdateProfileInfo }) => 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000api/users/${userId}`, {
+        const response = await axios.get(`http://localhost:5001/api/users/${userId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUserData(response.data);
       } catch (error) {
-        toast.error
+        toast.error('Failed to fetch user data.');
       }
     };
     fetchData();
@@ -39,7 +39,7 @@ const Sidebar = ({ user = {}, onUpdateProfilePicture, onUpdateProfileInfo }) => 
       formData.append('file', file); 
       try {
         const response = await axios.put(
-          `http://localhost:5000api/profile/${userId}`,
+          `http://localhost:5001/api/profile/${userId}`,
           formData,
           {
             headers: {
@@ -71,7 +71,7 @@ const Sidebar = ({ user = {}, onUpdateProfilePicture, onUpdateProfileInfo }) => 
       };
   
       const response = await axios.put(
-        `http://localhost:5000api/profile/${userId}`,
+        `http://localhost:5001/api/profile/${userId}`,
         updatedData,
         {
           headers: {

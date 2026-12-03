@@ -1,5 +1,6 @@
 import { HIGHEST_EDU_LEVELS, ACADEMIC_LEVELS } from "../shared/constants";
 import { buildDurationText, computeAge } from "../shared/utils";
+import { defaultCurrencyFor } from "../shared/currency";
 import { matchEducationLevel, matchOption } from "./cvNormalize";
 
 const lc = (s) => (s || "").toLowerCase();
@@ -74,6 +75,7 @@ export function buildImportPlan(cv, st, countries) {
     const fill = (k, v, label) => { if (v && isEmpty(form[k])) { patch[k] = v; labels.push(label); } };
     fill("specialization", s.specialization, "specialization"); fill("positionApplied", s.positionApplied, "job title");
     fill("highestEducationLevel", level, "highest education"); fill("salaryInfo", s.salaryInfo, "current salary");
+    if (patch.salaryInfo) patch.salaryCurrency = form.salaryCurrency || defaultCurrencyFor(form.nationality);
     if (labels.length) sections.push({ id: "summary", title: "Professional summary", count: labels.length, unit: "field", summary: more(labels), patch });
   }
 
@@ -93,6 +95,7 @@ export function buildImportPlan(cv, st, countries) {
         industry: j.industry, company: j.company, position: j.position,
         duration: buildDurationText(j.startDate, j.endDate, j.currentlyWorking),
         responsibilities: j.responsibilities, salary: j.salary,
+        ...(j.salary ? { salaryCurrency: defaultCurrencyFor(form.nationality) } : {}),
       }));
       sections.push({ id: "work", title: "Work experience", count: fresh.length, unit: "job",
         summary: more(fresh.map((j) => `${j.position || "Role"} at ${j.company}`), 3), patch: { workExperience: [...(st.workExperience || []), ...mapped] } });
@@ -116,7 +119,8 @@ export function buildImportPlan(cv, st, countries) {
     const hq = new Set((st.qualifications || []).map((q) => lc(q.name)));
     const hm = new Set((st.memberships || []).map((m) => lc(m.organization)));
     const fq = (cv.qualifications || []).filter((q) => !hq.has(lc(q.name)));
-    const fm = (cv.memberships || []).filter((m) => !hm.has(lc(m.organization)));
+    // Your database requires ID + start + end dates for a membership, so only import complete ones
+    const fm = (cv.memberships || []).filter((m) => m.organization && m.membershipId && m.startDate && m.endDate && !hm.has(lc(m.organization)));
     if (fq.length || fm.length) {
       const patch = {};
       if (fq.length) patch.professionalQualifications = [...(st.qualifications || []), ...fq];

@@ -2,8 +2,9 @@ import { useRef } from "react";
 import { matchingJobs, sortLatest, locationOf } from "./jobUtils";
 import CareerServices from "./CareerServices";
 
-// AMSOL palette
-const BLUE = "#1a6edb", BLUE_DK = "#0d4fa3", ORANGE = "#f26722", INK = "#1a1a2e", MUTED = "#9090a8", BG = "#f7f8fa", LINE = "rgba(0,0,0,0.08)";
+// AMSOL palette (all blues derived from #065698; keep in sync with CareerServices.jsx)
+const BLUE = "#065698", BLUE_DK = "#043659", BLUE_MID = "#0a6dbd", BLUE_TINT = "#e6f0f8", BLUE_TINT_2 = "#cfe2f3";
+const ORANGE = "#f26722", INK = "#1a1a2e", MUTED = "#9090a8", BG = "#f7f8fa", LINE = "rgba(0,0,0,0.08)";
 // kept as Y for JobsPage compatibility (primary accent)
 export const Y = BLUE;
 
@@ -17,7 +18,7 @@ export const fuzuCss = `
 .fz-arrow { width:32px; height:32px; border-radius:50%; border:1px solid ${LINE}; background:#fff; cursor:pointer; font-size:16px; color:${INK}; }
 .fz-arrow:hover { border-color:${BLUE}; color:${BLUE}; }
 .fz-jobcard { flex:0 0 270px; background:#fff; border:1px solid ${LINE}; border-radius:14px; padding:16px; position:relative; cursor:pointer; display:flex; flex-direction:column; min-height:230px; transition:box-shadow .18s, border-color .18s; }
-.fz-jobcard:hover { border-color:rgba(26,110,219,.4); box-shadow:0 4px 16px rgba(0,0,0,.07); }
+.fz-jobcard:hover { border-color:rgba(6,86,152,.4); box-shadow:0 4px 16px rgba(0,0,0,.07); }
 .fz-quick { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
 @media (max-width:1000px){ .fz-quick{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:640px){ .fz-quick{grid-template-columns:repeat(2,1fr)} .fz-jobcard{flex-basis:78%} .fz-wrap{padding:16px} .fz-banner{flex-direction:column !important; align-items:flex-start !important; gap:16px !important} }
@@ -39,7 +40,7 @@ const Ico = {
   lightning:<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"><path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd"/></svg>,
 };
 
-const QuickLink = ({ icon, label, desc, color, bg, onClick, badge }) => (
+const QuickLink = ({ icon, label, desc, color = BLUE, bg = BLUE_TINT, onClick, badge }) => (
   <button onClick={onClick} style={{
     background: "#fff", borderRadius: 14, border: "1px solid rgba(0,0,0,0.07)",
     padding: "20px 22px 18px", textAlign: "left", cursor: "pointer", width: "100%",
@@ -63,7 +64,7 @@ const JobCard = ({ job, saved, onSave, onOpen, tag, location }) => (
   <div className="fz-jobcard" onClick={() => onOpen(job)}>
     {tag && <span style={{ position: "absolute", top: -10, right: 12, background: ORANGE, color: "#fff", fontSize: 11, fontWeight: 600, padding: "2px 10px", borderRadius: "6px 6px 0 0" }}>{tag}</span>}
     <div style={{ display: "flex", justifyContent: "space-between" }}>
-      <div style={{ width: 52, height: 52, borderRadius: 12, background: "linear-gradient(135deg,#e8f1fd,#dbeafe)", color: BLUE, display: "grid", placeItems: "center", fontWeight: 700 }}>AM</div>
+      <div style={{ width: 52, height: 52, borderRadius: 12, background: `linear-gradient(135deg,${BLUE_TINT},${BLUE_TINT_2})`, color: BLUE, display: "grid", placeItems: "center", fontWeight: 700 }}>AM</div>
       <button onClick={e => { e.stopPropagation(); onSave(job); }} title={saved ? "Remove from saved" : "Save job"}
         style={{ width: 34, height: 34, borderRadius: 9, border: `1px solid ${LINE}`, background: "#fff", cursor: "pointer", display: "grid", placeItems: "center" }}>
         <Heart filled={saved} />
@@ -119,9 +120,9 @@ const DashboardHome = ({ profile, jobs = [], savedJobIds, onToggleSave, onNav, o
     <div className="fz">
       <style>{fuzuCss}</style>
       <div className="fz-wrap">
-        {/* Welcome banner (original) */}
+        {/* Welcome banner */}
         <div className="fz-banner" style={{
-          background: "linear-gradient(135deg, #1054b8 0%, #1a6edb 40%, #4f46e5 100%)",
+          background: `linear-gradient(135deg, ${BLUE_DK} 0%, ${BLUE} 55%, ${BLUE_MID} 100%)`,
           borderRadius: 18, padding: "26px 32px", display: "flex", alignItems: "center",
           justifyContent: "space-between", color: "#fff", overflow: "hidden", position: "relative",
         }}>
@@ -146,19 +147,19 @@ const DashboardHome = ({ profile, jobs = [], savedJobIds, onToggleSave, onNav, o
           </button>
         </div>
 
-        {/* Quick links (original cards with icons) */}
+        {/* Quick links: all use the brand blue (defaults on QuickLink) */}
         <div style={{ marginTop: 24 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: MUTED, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 14 }}>Quick Links</div>
           <div className="fz-quick">
-            <QuickLink icon={Ico.profile} label="My Profile" desc="View & edit details" color={BLUE} bg="#e8f1fd" onClick={() => onNav("profile")} />
-            <QuickLink icon={Ico.cv} label="Uploaded CV" desc="Manage your CV file" color="#7c3aed" bg="#ede9fe" onClick={() => onNav("cv")} />
-            <QuickLink icon={Ico.apps} label="Applications" desc="Track your submissions" color="#0d9488" bg="#ccfbf1" onClick={() => onNav("applications")} />
-            <QuickLink icon={Ico.saved} label="Saved Jobs" desc="Jobs you bookmarked" color="#d97706" bg="#fef3c7" onClick={() => onNav("saved")} badge={savedCount || undefined} />
-            <QuickLink icon={Ico.msg} label="Messages" desc="Recruiter conversations" color="#6366f1" bg="#eef2ff" onClick={() => onNav("messages")} />
+            <QuickLink icon={Ico.profile} label="My Profile" desc="View & edit details" onClick={() => onNav("profile")} />
+            <QuickLink icon={Ico.cv} label="Uploaded CV" desc="Manage your CV file" onClick={() => onNav("cv")} />
+            <QuickLink icon={Ico.apps} label="Applications" desc="Track your submissions" onClick={() => onNav("applications")} />
+            <QuickLink icon={Ico.saved} label="Saved Jobs" desc="Jobs you bookmarked" onClick={() => onNav("saved")} badge={savedCount || undefined} />
+            <QuickLink icon={Ico.msg} label="Messages" desc="Recruiter conversations" onClick={() => onNav("messages")} />
           </div>
         </div>
 
-          <CareerServices
+        <CareerServices
           onSelect={(id) => onNav && onNav("services", id)}
           onSeeAll={() => onNav && onNav("services")}
         />

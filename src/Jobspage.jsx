@@ -3,7 +3,11 @@ import { fuzuCss } from "./DashboardHome";
 import { sortByMatch, sortLatest, jobTime, locationOf } from "./jobUtils";
 
 const GREEN = "#059669", AMBER = "#d97706", RED = "#dc2626";
-const BLUE = "#1a6edb", INK = "#14213d", MUTED = "#64708a", LINE = "#e3e8f2";
+// Brand tokens (blues derived from #065698; keep in sync with DashboardHome / CareerServices / Job)
+const BLUE = "#065698", BLUE_TINT = "#e6f0f8";
+const BLUE_SHADOW = "rgba(6,86,152,.3)";        // soft shadows
+const BLUE_SHADOW_STRONG = "rgba(6,86,152,.6)"; // button glow
+const INK = "#1a1a2e", MUTED = "#6b6b82", LINE = "#e3e6ee";
 const strip = (h) => (h || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
 /* ───────── data helpers ───────── */
@@ -105,7 +109,7 @@ const JobCard = ({ job, location, selected, saved, isApplied, isApplying, onOpen
         background: "#fff", borderRadius: 14, padding: 16, cursor: "pointer", display: "flex", flexDirection: "column", gap: 9,
         border: `${selected ? 2 : 1}px solid ${selected ? BLUE : LINE}`, transition: "box-shadow .2s, border-color .2s, transform .2s",
       }}
-      onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 10px 28px -12px rgba(26,110,219,.28)"; e.currentTarget.style.transform = "translateY(-1px)"; }}
+      onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 10px 28px -12px rgba(6,86,152,.28)"; e.currentTarget.style.transform = "translateY(-1px)"; }}
       onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "none"; e.currentTarget.style.transform = "none"; }}
     >
       {/* employer row */}
@@ -172,7 +176,7 @@ const JobCard = ({ job, location, selected, saved, isApplied, isApplying, onOpen
         <button
           onClick={(e) => { e.stopPropagation(); onOpen(job); }}
           style={{ flex: 1, height: 36, borderRadius: 8, border: `1.5px solid ${BLUE}`, background: "#fff", color: BLUE, fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit", transition: "background .2s, color .2s" }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "#eef4fe"; }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = BLUE_TINT; }}
           onMouseLeave={(e) => { e.currentTarget.style.background = "#fff"; }}
         >
           View details
@@ -185,7 +189,7 @@ const JobCard = ({ job, location, selected, saved, isApplied, isApplying, onOpen
             background: isApplied ? "#d1fae5" : closed ? "#e5e9f2" : BLUE,
             color: isApplied ? "#065f46" : closed ? "#8a96ad" : "#fff",
             cursor: isApplied || closed ? "default" : "pointer",
-            boxShadow: isApplied || closed ? "none" : "0 6px 14px -6px rgba(26,110,219,.6)",
+            boxShadow: isApplied || closed ? "none" : `0 6px 14px -6px ${BLUE_SHADOW_STRONG}`,
           }}
         >
           {isApplied ? "Applied ✓" : isApplying ? "Applying…" : closed ? "Closed" : "Apply now"}
@@ -271,7 +275,7 @@ const JobPanel = ({ job, location, saved, isApplied, isApplying, onClose, onAppl
           <button
             onClick={() => !isApplied && !closed && onApply(job)}
             disabled={isApplied || isApplying || closed}
-            style={{ ...btn, flex: 1, border: isApplied ? "1.5px solid #6ee7b7" : "none", background: isApplied ? "#d1fae5" : closed ? "#e5e9f2" : BLUE, color: isApplied ? "#065f46" : closed ? "#8a96ad" : "#fff", cursor: isApplied || closed ? "default" : "pointer", boxShadow: isApplied || closed ? "none" : "0 4px 14px rgba(26,110,219,.3)" }}
+            style={{ ...btn, flex: 1, border: isApplied ? "1.5px solid #6ee7b7" : "none", background: isApplied ? "#d1fae5" : closed ? "#e5e9f2" : BLUE, color: isApplied ? "#065f46" : closed ? "#8a96ad" : "#fff", cursor: isApplied || closed ? "default" : "pointer", boxShadow: isApplied || closed ? "none" : `0 4px 14px ${BLUE_SHADOW}` }}
           >
             {isApplied ? "Applied ✓" : isApplying ? "Applying…" : closed ? "Closed" : "Apply"}
           </button>
@@ -325,7 +329,7 @@ const JobsPage = ({ profile, initialSort = "Latest", jobs = [], loading, savedJo
   const bare = { border: "none", outline: "none", background: "transparent", fontSize: 14, fontFamily: "inherit", color: INK, width: "100%" };
 
   return (
-    <div className="fz" style={{ background: "linear-gradient(180deg,#f3f7fd 0%,#f8fafd 100%)", minHeight: "100vh" }}>
+    <div className="fz" style={{ background: "linear-gradient(180deg,#f1f6fa 0%,#f7f9fc 100%)", minHeight: "100vh" }}>
       <style>{fuzuCss}</style>
 
       {/* search bar */}
@@ -334,7 +338,7 @@ const JobsPage = ({ profile, initialSort = "Latest", jobs = [], loading, savedJo
           onSubmit={(e) => { e.preventDefault(); setApplied({ q, loc }); }}
           style={{ display: "flex", alignItems: "stretch", gap: 12, flexWrap: "wrap", maxWidth: 1400, margin: "0 auto" }}
         >
-          <div style={{ flex: "2 1 460px", display: "flex", alignItems: "center", background: "#fff", border: `1px solid ${LINE}`, borderRadius: 12, boxShadow: "0 4px 14px -8px rgba(26,110,219,.2)" }}>
+          <div style={{ flex: "2 1 460px", display: "flex", alignItems: "center", background: "#fff", border: `1px solid ${LINE}`, borderRadius: 12, boxShadow: "0 4px 14px -8px rgba(6,86,152,.2)" }}>
             <label style={{ flex: 1, display: "flex", alignItems: "center", gap: 10, padding: "0 16px", height: 48, color: "#8a96ad" }}>
               <SearchIcon />
               <input style={bare} placeholder="Job title or keyword" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -348,12 +352,12 @@ const JobsPage = ({ profile, initialSort = "Latest", jobs = [], loading, savedJo
           <select
             value={locFilter}
             onChange={(e) => setLocFilter(e.target.value)}
-            style={{ flex: "0 1 220px", height: 48, padding: "0 14px", border: `1px solid ${LINE}`, borderRadius: 12, background: "#fff", fontSize: 14, color: INK, fontFamily: "inherit", boxShadow: "0 4px 14px -8px rgba(26,110,219,.2)" }}
+            style={{ flex: "0 1 220px", height: 48, padding: "0 14px", border: `1px solid ${LINE}`, borderRadius: 12, background: "#fff", fontSize: 14, color: INK, fontFamily: "inherit", boxShadow: "0 4px 14px -8px rgba(6,86,152,.2)" }}
           >
             <option value="All">All locations</option>
             {locations.map((l) => <option key={l}>{l}</option>)}
           </select>
-          <button type="submit" style={{ flex: "0 0 auto", padding: "0 36px", height: 48, background: BLUE, color: "#fff", border: "none", borderRadius: 12, fontWeight: 600, fontSize: 15, cursor: "pointer", fontFamily: "inherit", boxShadow: "0 8px 18px -8px rgba(26,110,219,.6)" }}>
+          <button type="submit" style={{ flex: "0 0 auto", padding: "0 36px", height: 48, background: BLUE, color: "#fff", border: "none", borderRadius: 12, fontWeight: 600, fontSize: 15, cursor: "pointer", fontFamily: "inherit", boxShadow: `0 8px 18px -8px ${BLUE_SHADOW_STRONG}` }}>
             Search jobs
           </button>
         </form>

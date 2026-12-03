@@ -3,6 +3,13 @@ import api from "../../api/axiosInstance";
 
 const API = "/api";
 
+// ─── Brand tokens (derived from #065698; keep in sync with the other components) ───
+const BLUE = "#065698";
+const NAVY = "#043659";
+const BLUE_MID = "#0a6dbd";
+const BLUE_TINT = "#e6f0f8";
+const BLUE_TINT_2 = "#cfe2f3";
+
 // ─── Icons (self-contained, matches your existing Icon style) ─────────────────
 const MsgIcon = {
   send: (
@@ -65,16 +72,18 @@ function getInitials(participant) {
 
 function getCategoryColor(category) {
   const map = {
-    interview: { bg: "#e8f1fd", text: "#1a6edb" },
+    interview: { bg: BLUE_TINT, text: BLUE },
     alert: { bg: "#fef0e8", text: "#f26722" },
     job: { bg: "#f0fdf4", text: "#16a34a" },
-    status_update: { bg: "#f0f0ff", text: "#6366f1" },
+    status_update: { bg: BLUE_TINT_2, text: NAVY },
     reminder: { bg: "#fef9c3", text: "#854d0e" },
     system_notice: { bg: "#f4f6fb", text: "#5a5a72" },
     general: { bg: "#f4f6fb", text: "#5a5a72" },
   };
   return map[category] || map.general;
 }
+
+const AVATAR_BG = `linear-gradient(135deg,${BLUE},${BLUE_MID})`;
 
 // ─── ConversationList ─────────────────────────────────────────────────────────
 const ConversationList = ({ conversations, selectedId, onSelect, loading, onDelete }) => {
@@ -118,8 +127,8 @@ const ConversationList = ({ conversations, selectedId, onSelect, loading, onDele
               padding: "12px 10px",
               borderRadius: 12,
               cursor: "pointer",
-              background: isSelected ? "#e8f1fd" : "transparent",
-              border: isSelected ? "1px solid rgba(26,110,219,0.15)" : "1px solid transparent",
+              background: isSelected ? BLUE_TINT : "transparent",
+              border: isSelected ? "1px solid rgba(6,86,152,0.15)" : "1px solid transparent",
               transition: "all 0.15s",
               position: "relative",
             }}
@@ -129,7 +138,7 @@ const ConversationList = ({ conversations, selectedId, onSelect, loading, onDele
             {/* Avatar */}
             <div style={{
               width: 38, height: 38, borderRadius: "50%", flexShrink: 0,
-              background: "linear-gradient(135deg,#1a6edb,#6366f1)",
+              background: AVATAR_BG,
               display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: 13, fontWeight: 600, color: "white",
             }}>
@@ -161,7 +170,7 @@ const ConversationList = ({ conversations, selectedId, onSelect, loading, onDele
                   </span>
                 )}
                 {hasUnread && (
-                  <span style={{ marginLeft: "auto", background: "#1a6edb", color: "#fff", fontSize: 10, padding: "2px 7px", borderRadius: 99, fontWeight: 600 }}>
+                  <span style={{ marginLeft: "auto", background: BLUE, color: "#fff", fontSize: 10, padding: "2px 7px", borderRadius: 99, fontWeight: 600 }}>
                     {conv.unreadCount}
                   </span>
                 )}
@@ -192,7 +201,7 @@ const MessageBubble = ({ msg, currentUserId, onDelete }) => {
   return (
     <div style={{ display: "flex", flexDirection: isMine ? "row-reverse" : "row", gap: 8, marginBottom: 16, alignItems: "flex-end" }}>
       {!isMine && (
-        <div style={{ width: 30, height: 30, borderRadius: "50%", background: "linear-gradient(135deg,#1a6edb,#6366f1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 600, color: "white", flexShrink: 0 }}>
+        <div style={{ width: 30, height: 30, borderRadius: "50%", background: AVATAR_BG, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 600, color: "white", flexShrink: 0 }}>
           {getInitials(msg.senderId)}
         </div>
       )}
@@ -206,7 +215,7 @@ const MessageBubble = ({ msg, currentUserId, onDelete }) => {
 
         <div style={{
           padding: "10px 14px", borderRadius: isMine ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
-          background: isMine ? "#1a6edb" : "#fff",
+          background: isMine ? BLUE : "#fff",
           border: isMine ? "none" : "1px solid rgba(0,0,0,0.08)",
           fontSize: 13.5, lineHeight: 1.55,
           color: isMine ? "#fff" : "#1a1a2e",
@@ -275,7 +284,7 @@ const ReplyBox = ({ onSend, sending }) => {
             background: "#f8f9fc", outline: "none", lineHeight: 1.5, overflow: "hidden",
             transition: "border-color 0.15s",
           }}
-          onFocus={(e) => e.target.style.borderColor = "#1a6edb"}
+          onFocus={(e) => e.target.style.borderColor = BLUE}
           onBlur={(e) => e.target.style.borderColor = "rgba(0,0,0,0.12)"}
         />
         <button
@@ -283,7 +292,7 @@ const ReplyBox = ({ onSend, sending }) => {
           disabled={!body.trim() || sending}
           style={{
             width: 40, height: 40, borderRadius: "50%", border: "none",
-            background: body.trim() ? "#1a6edb" : "#e8edf5", color: body.trim() ? "#fff" : "#9090a8",
+            background: body.trim() ? BLUE : "#e8edf5", color: body.trim() ? "#fff" : "#9090a8",
             display: "flex", alignItems: "center", justifyContent: "center",
             cursor: body.trim() ? "pointer" : "not-allowed", flexShrink: 0,
             transition: "all 0.15s",
@@ -391,7 +400,7 @@ const ConversationView = ({ conversationId, currentUserId, token, onBack, otherP
           {MsgIcon.chevronLeft} Back
         </button>
         <div style={{ width: 1, height: 20, background: "rgba(0,0,0,0.1)" }} />
-        <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#1a6edb,#6366f1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, color: "white" }}>
+        <div style={{ width: 32, height: 32, borderRadius: "50%", background: AVATAR_BG, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, color: "white" }}>
           {getInitials(otherParticipant)}
         </div>
         <div style={{ flex: 1 }}>
@@ -425,7 +434,7 @@ const ConversationView = ({ conversationId, currentUserId, token, onBack, otherP
               <div style={{ textAlign: "center", marginBottom: 16 }}>
                 <button
                   onClick={loadMore}
-                  style={{ fontSize: 12, color: "#1a6edb", background: "none", border: "1px solid #1a6edb30", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit" }}
+                  style={{ fontSize: 12, color: BLUE, background: "none", border: `1px solid ${BLUE}30`, padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit" }}
                 >
                   Load earlier messages ({total - messages.length} more)
                 </button>
@@ -582,7 +591,7 @@ const MessagesPage = ({ token, userId, socket }) => {
       {/* ─── HERO BANNER ───────────────────────── */}
      <div
         className="msg-hero"
-        style={{ background: "linear-gradient(135deg, #0f172a, #065f46)", color: "white" }}
+        style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${BLUE} 55%, ${BLUE_MID} 100%)`, color: "white" }}
       >
         <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 6 }}>MESSAGES</div>
         <h2 style={{ margin: 0 }}>Recruiter conversations will feel cleaner here</h2>
@@ -605,7 +614,7 @@ const MessagesPage = ({ token, userId, socket }) => {
               style={{
                 padding: "10px 12px", borderRadius: 10, marginBottom: 8,
                 cursor: "pointer", fontSize: 13, fontWeight: 500,
-                background: categoryFilter === cat.value ? "#101111" : "#f8fafc",
+                background: categoryFilter === cat.value ? BLUE : "#f8fafc",
                 color: categoryFilter === cat.value ? "#fff" : "#1a1a2e",
               }}
             >
@@ -638,7 +647,6 @@ const MessagesPage = ({ token, userId, socket }) => {
         onDelete={handleDeleteConversation}
       />
     </div>
-
   </div>
 ) : (
             <ConversationView

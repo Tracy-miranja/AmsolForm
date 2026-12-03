@@ -3,6 +3,8 @@ import api, { API } from "../shared/api";
 import { Icon } from "../shared/Icons";
 import { ACADEMIC_LEVELS, HIGHEST_EDU_LEVELS } from "../shared/constants";
 import { Modal, MF, Inp, Sel, FieldError } from "../shared/ui";
+import CurrencyAmountInput from "../shared/CurrencyAmountInput";
+import { defaultCurrencyFor, isCurrency } from "../shared/currency";
 import CvAutofillBanner from "../cv/CvAutofillBanner";
 import { matchEducationLevel } from "../cv/cvNormalize";
 
@@ -21,6 +23,8 @@ export default function SummaryModal({ form, onClose, onSave, saving }) {
     highestEducationLevel: form.highestEducationLevel || "",
     salaryInfo: form.salaryInfo || "",
     expectedSalary: form.expectedSalary || "",
+    salaryCurrency: isCurrency(form.salaryCurrency) ? form.salaryCurrency : defaultCurrencyFor(form.nationality),
+    expectedSalaryCurrency: isCurrency(form.expectedSalaryCurrency) ? form.expectedSalaryCurrency : (isCurrency(form.salaryCurrency) ? form.salaryCurrency : defaultCurrencyFor(form.nationality)),
   });
   const [errors, setErrors] = useState({});
   const [payslipFile, setPayslipFile] = useState(null);
@@ -100,12 +104,14 @@ export default function SummaryModal({ form, onClose, onSave, saving }) {
       </MF>
 
       <MF label="Current Salary *">
-        <Inp type="number" placeholder="e.g. 80000" value={local.salaryInfo} onChange={(e) => ch("salaryInfo", e.target.value)} />
+        <CurrencyAmountInput numeric placeholder="e.g. 80000" amount={local.salaryInfo} currency={local.salaryCurrency}
+          onAmount={(v) => ch("salaryInfo", v)} onCurrency={(v) => ch("salaryCurrency", v)} />
         <FieldError>{errors.salaryInfo}</FieldError>
       </MF>
 
       <MF label="Expected Salary *">
-        <Inp type="number" placeholder="e.g. 100000" value={local.expectedSalary} onChange={(e) => ch("expectedSalary", e.target.value)} />
+        <CurrencyAmountInput numeric placeholder="e.g. 100000" amount={local.expectedSalary} currency={local.expectedSalaryCurrency}
+          onAmount={(v) => ch("expectedSalary", v)} onCurrency={(v) => ch("expectedSalaryCurrency", v)} />
         <FieldError>{errors.expectedSalary}</FieldError>
       </MF>
 

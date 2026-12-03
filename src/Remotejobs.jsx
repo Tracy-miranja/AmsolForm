@@ -82,7 +82,7 @@ const JOBS = [
 const chip = (active) =>
   `rounded-full border px-4 py-2 text-sm font-medium transition ${
     active
-      ? "border-[#0E2A4D] bg-[#0E2A4D] text-white"
+      ? "border-[#065698] bg-[#065698] text-white"
       : "border-[#E4E9EF] bg-white text-slate-600 hover:bg-[#F6F8FB]"
   }`;
 
@@ -137,8 +137,8 @@ export default function RemoteJobs() {
         }}
       >
         <div className="mx-auto max-w-[1200px]">
-          <h1 className="text-3xl font-bold text-[#0E2A4D] md:text-4xl">Remote jobs</h1>
-          <p className="mt-2 max-w-xl text-[#0E2A4D]/75">
+          <h1 className="text-3xl font-bold text-[#065698] md:text-4xl">Remote jobs</h1>
+          <p className="mt-2 max-w-xl text-[#065698]/75">
             Work from home in healthcare and beyond. Every role here can be done remotely.
           </p>
 
@@ -160,7 +160,7 @@ export default function RemoteJobs() {
           {/* Filters */}
           <aside className="h-fit space-y-7 lg:sticky lg:top-24">
             <div>
-              <h2 className="mb-3 text-sm font-semibold text-[#0E2A4D]">Who can apply from</h2>
+              <h2 className="mb-3 text-sm font-semibold text-[#065698]">Who can apply from</h2>
               <div className="flex flex-wrap gap-2">
                 {REGIONS.map((r) => (
                   <button key={r} onClick={() => setRegion(r)} className={chip(region === r)}>
@@ -171,7 +171,7 @@ export default function RemoteJobs() {
             </div>
 
             <div>
-              <h2 className="mb-3 text-sm font-semibold text-[#0E2A4D]">Field</h2>
+              <h2 className="mb-3 text-sm font-semibold text-[#065698]">Field</h2>
               <div className="flex flex-wrap gap-2">
                 {FIELDS.map((f) => (
                   <button key={f} onClick={() => setField(f)} className={chip(field === f)}>
@@ -182,7 +182,7 @@ export default function RemoteJobs() {
             </div>
 
             <div>
-              <h2 className="mb-3 text-sm font-semibold text-[#0E2A4D]">Job type</h2>
+              <h2 className="mb-3 text-sm font-semibold text-[#065698]">Job type</h2>
               <div className="space-y-2">
                 {TYPES.map((t) => (
                   <label key={t} className="flex items-center gap-2.5 text-sm text-slate-600">
@@ -190,7 +190,7 @@ export default function RemoteJobs() {
                       type="checkbox"
                       checked={types.includes(t)}
                       onChange={() => toggleType(t)}
-                      className="h-4 w-4 rounded border-[#DDD6C7] accent-[#0E2A4D]"
+                      className="h-4 w-4 rounded border-[#DDD6C7] accent-[#065698]"
                     />
                     {t}
                   </label>
@@ -201,7 +201,7 @@ export default function RemoteJobs() {
             {filtersActive && (
               <button
                 onClick={clearAll}
-                className="flex items-center gap-1.5 text-sm font-medium text-[#0E2A4D] underline-offset-2 hover:underline"
+                className="flex items-center gap-1.5 text-sm font-medium text-[#065698] underline-offset-2 hover:underline"
               >
                 <FiX /> Clear all filters
               </button>
@@ -219,7 +219,7 @@ export default function RemoteJobs() {
                 <p className="text-slate-600">No remote jobs match these filters.</p>
                 <button
                   onClick={clearAll}
-                  className="mt-4 rounded-full bg-[#0E2A4D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0A2140]"
+                  className="mt-4 rounded-full bg-[#065698] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#044274]"
                 >
                   Clear filters
                 </button>
@@ -232,7 +232,7 @@ export default function RemoteJobs() {
                     <li key={job.id} className="flex gap-4 px-5 py-6 md:px-7">
                       <span
                         aria-hidden="true"
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#0E2A4D] text-lg font-bold text-[#F2A93B]"
+                        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#065698] text-lg font-bold text-[#F2A93B]"
                       >
                         {job.company[0]}
                       </span>
@@ -240,7 +240,7 @@ export default function RemoteJobs() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <h3 className="text-lg font-semibold leading-snug text-[#0E2A4D]">{job.title}</h3>
+                            <h3 className="text-lg font-semibold leading-snug text-[#065698]">{job.title}</h3>
                             <p className="text-sm text-slate-500">{job.company}</p>
                           </div>
                           <button
@@ -270,7 +270,7 @@ export default function RemoteJobs() {
                         </div>
 
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                          <p className="text-sm font-semibold text-[#0E2A4D]">{job.salary}</p>
+                          <p className="text-sm font-semibold text-[#065698]">{job.salary}</p>
                           {/* Point this at your real job details route, e.g. /jobs/${job.id} */}
                           <Link
                             to={`/jobs/${job.id}`}

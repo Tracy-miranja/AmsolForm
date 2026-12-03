@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Icon } from "../shared/Icons";
 import { SectionCard, AddBtn, GhostBtn, EmptyRow } from "../shared/ui";
 import { buildDurationText } from "../shared/utils";
+import { formatMoney, splitLegacySalary, isCurrency } from "../shared/currency";
 import { useCvAutofill } from "../hooks/CvAutofillContext";
 
 export default function WorkExperienceSection({ workExperience, onAdd, onEdit, onImportAll }) {
@@ -61,7 +62,7 @@ export default function WorkExperienceSection({ workExperience, onAdd, onEdit, o
                   {w.duration && <div style={{ fontSize: 11.5, color: "#9090a8", marginTop: 3 }}>{w.duration}</div>}
                   {w.salary && (
                     <div style={{ fontSize: 11.5, color: "#16a34a", marginTop: 3, display: "flex", alignItems: "center", gap: 4, fontWeight: 500 }}>
-                      Salary Earned/per month: {w.salary}
+                      Salary Earned/per month: {isCurrency(w.salaryCurrency) ? formatMoney(w.salary, w.salaryCurrency) : (splitLegacySalary(w.salary).currency ? formatMoney(splitLegacySalary(w.salary).amount, splitLegacySalary(w.salary).currency) : w.salary)}
                     </div>
                   )}
                   {w.responsibilities?.length > 0 && (

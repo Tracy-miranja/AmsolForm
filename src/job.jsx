@@ -11,6 +11,15 @@ import Footer from "./Footer";   // your existing footer
    Self-contained: it does NOT use JobPage.jsx / JobsPage.jsx (the logged-in screens).
    Visitors can browse, view details and share. Apply / Save ask them to log in first. */
 
+/* ---------- Brand tokens (all blues derived from #065698; keep in sync with DashboardHome / CareerServices) ---------- */
+const BLUE = "#065698";
+const NAVY = "#043659";
+const BLUE_MID = "#0a6dbd";
+const BLUE_DK = "#044a82";       // hover state for filled blue buttons
+const BLUE_TINT = "#e6f0f8";
+const BLUE_TINT_2 = "#cfe2f3";
+const BLUE_SHADOW = "rgba(6,86,152,.3)";
+
 const Heart = ({ filled }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill={filled ? "#e11d48" : "none"} stroke={filled ? "#e11d48" : "#1a1a2e"} strokeWidth="2">
     <path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0112 6a5.3 5.3 0 019.3 6c-2.3 4.4-9.3 9-9.3 9z" />
@@ -27,7 +36,7 @@ const fzCss = `
 // ───────────── Jobs browser (search, cards, slide-in details) ─────────────
 
 const ORANGE = "#f26722", GREEN = "#059669", AMBER = "#d97706", RED = "#dc2626";
-const BLUE = "#1a6edb", INK = "#1a1a2e", MUTED = "#6b6b82", LINE = "#e3e6ee";
+const INK = "#1a1a2e", MUTED = "#6b6b82", LINE = "#e3e6ee";
 const strip = (h) => (h || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const field = { padding: "12px 14px", border: `1px solid ${LINE}`, borderRadius: 8, fontSize: 14, background: "#fff", fontFamily: "inherit", color: INK };
 
@@ -71,7 +80,7 @@ const JobCard = ({ job, location, selected, onOpen }) => {
       onMouseEnter={(e) => { e.currentTarget.style.boxShadow = "0 6px 20px rgba(0,0,0,.08)"; }}
       onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "none"; }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14, fontWeight: 500 }}>
-        <span style={{ width: 34, height: 34, borderRadius: 8, background: "linear-gradient(135deg,#e8f1fd,#dbeafe)", color: BLUE, display: "grid", placeItems: "center", fontSize: 12, fontWeight: 700 }}>AM</span>
+        <span style={{ width: 34, height: 34, borderRadius: 8, background: `linear-gradient(135deg,${BLUE_TINT},${BLUE_TINT_2})`, color: BLUE, display: "grid", placeItems: "center", fontSize: 12, fontWeight: 700 }}>AM</span>
         AMSOL
       </div>
       <div style={{ fontSize: 17, fontWeight: 500, textDecoration: "underline", textUnderlineOffset: 3, lineHeight: 1.35 }}>{job.title}</div>
@@ -127,7 +136,7 @@ const JobPanel = ({ job, location, saved, isApplied, isApplying, onClose, onAppl
         <div style={{ padding: "20px 24px 16px", borderBottom: `1px solid ${LINE}` }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ width: 40, height: 40, borderRadius: 10, background: "linear-gradient(135deg,#e8f1fd,#dbeafe)", color: BLUE, display: "grid", placeItems: "center", fontSize: 13, fontWeight: 700 }}>AM</span>
+              <span style={{ width: 40, height: 40, borderRadius: 10, background: `linear-gradient(135deg,${BLUE_TINT},${BLUE_TINT_2})`, color: BLUE, display: "grid", placeItems: "center", fontSize: 13, fontWeight: 700 }}>AM</span>
               <div>
                 <div style={{ fontSize: 10, fontWeight: 600, color: "#9090a8", letterSpacing: ".08em", textTransform: "uppercase" }}>Job opening</div>
                 <div style={{ fontSize: 12, fontWeight: 500, color: "#5a5a72" }}>AMSOL Careers</div>
@@ -148,7 +157,7 @@ const JobPanel = ({ job, location, saved, isApplied, isApplying, onClose, onAppl
 
         <div style={{ padding: "16px 24px", borderTop: `1px solid ${LINE}`, background: "#fafbfd", display: "flex", gap: 10 }}>
           <button onClick={() => !isApplied && onApply(job)} disabled={isApplied || isApplying}
-            style={{ ...btn, flex: 1, border: isApplied ? "1.5px solid #6ee7b7" : "none", background: isApplied ? "#d1fae5" : BLUE, color: isApplied ? "#065f46" : "#fff", cursor: isApplied ? "default" : "pointer", boxShadow: isApplied ? "none" : "0 4px 14px rgba(26,110,219,.3)" }}>
+            style={{ ...btn, flex: 1, border: isApplied ? "1.5px solid #6ee7b7" : "none", background: isApplied ? "#d1fae5" : BLUE, color: isApplied ? "#065f46" : "#fff", cursor: isApplied ? "default" : "pointer", boxShadow: isApplied ? "none" : `0 4px 14px ${BLUE_SHADOW}` }}>
             {isApplied ? "Applied ✓" : isApplying ? "Applying…" : applyLabel}
           </button>
           <button onClick={() => onSave(job)} style={{ ...btn, padding: "0 18px", border: `1px solid ${LINE}`, background: "#fff", display: "flex", alignItems: "center", gap: 8, color: INK }}>
@@ -264,17 +273,16 @@ const JobsBrowser = ({ profile, initialSort = "Latest", jobs = [], loading, save
 const LOGIN_PATH = "/auth?as=jobseeker";
 const SIGNUP_PATH = "/register?as=jobseeker";
 const API = "/api";
-const NAVY = "#0E2A4D";
 
 const css = `
 .lp { font-family:'DM Sans',sans-serif; color:${INK}; min-height:100vh; display:flex; flex-direction:column; background:#f7f8fa; }
 .lp a { text-decoration:none; }
 .lp-btn { height:44px; padding:0 24px; border-radius:999px; font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-family:inherit; border:none; }
 .lp-btn-line { border:1.5px solid ${BLUE}; color:${BLUE}; background:#fff; }
-.lp-btn-line:hover { background:#e8f1fd; }
-.lp-btn-fill { color:#fff; background:${BLUE}; box-shadow:0 3px 12px rgba(26,110,219,.3); }
-.lp-btn-fill:hover { background:#155bba; }
-.lp-hero { background:linear-gradient(135deg,#1054b8 0%,#1a6edb 45%,#4f46e5 100%); color:#fff; position:relative; overflow:hidden; }
+.lp-btn-line:hover { background:${BLUE_TINT}; }
+.lp-btn-fill { color:#fff; background:${BLUE}; box-shadow:0 3px 12px ${BLUE_SHADOW}; }
+.lp-btn-fill:hover { background:${BLUE_DK}; }
+.lp-hero { background:linear-gradient(135deg,${NAVY} 0%,${BLUE} 55%,${BLUE_MID} 100%); color:#fff; position:relative; overflow:hidden; }
 .lp-hero-in { max-width:1280px; margin:0 auto; padding:56px 24px 64px; position:relative; z-index:1; }
 .lp-hero::before, .lp-hero::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.05); }
 .lp-hero::before { width:360px; height:360px; right:-80px; top:-120px; }
@@ -350,7 +358,7 @@ const Job = () => {
       {gate && (
         <div onClick={() => setGate(null)} style={{ position: "fixed", inset: 0, background: "rgba(15,21,35,.55)", zIndex: 80, display: "grid", placeItems: "center", padding: 16 }}>
           <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 18, width: "100%", maxWidth: 420, padding: "28px 26px", textAlign: "center", boxShadow: "0 24px 64px rgba(0,0,0,.25)" }}>
-            <div style={{ width: 52, height: 52, borderRadius: 14, background: "#e8f1fd", color: BLUE, display: "grid", placeItems: "center", margin: "0 auto 14px", fontSize: 22 }}>🔒</div>
+            <div style={{ width: 52, height: 52, borderRadius: 14, background: BLUE_TINT, color: BLUE, display: "grid", placeItems: "center", margin: "0 auto 14px", fontSize: 22 }}>🔒</div>
             <div style={{ fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 600 }}>Sign in to continue</div>
             <p style={{ fontSize: 14, color: "#5a5a72", lineHeight: 1.6, margin: "10px 0 20px" }}>
               You need an account to apply for or save <strong>{gate.title}</strong>. We'll bring you back to this job after you sign in.

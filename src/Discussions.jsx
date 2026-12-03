@@ -8,7 +8,7 @@ import Footer from "./Footer"; // adjust path/name if yours differs
 const CATEGORIES = ["All", "CVs & applications", "Interviews", "Salary & offers", "Career growth", "Employers"];
 
 const TAG_STYLES = {
-  "CVs & applications": "bg-blue-50 text-blue-700",
+  "CVs & applications": "bg-[#E6EFFC] text-[#065698]",
   Interviews: "bg-amber-50 text-amber-700",
   "Salary & offers": "bg-green-50 text-green-700",
   "Career growth": "bg-purple-50 text-purple-700",
@@ -126,7 +126,7 @@ export default function Discussions() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-[#DDE3EA] bg-white px-4 py-2.5 text-sm text-[#1F2A38] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F2A93B]/60 focus:border-[#F2A93B]";
+    "w-full rounded-xl border border-[#DDE3EA] bg-white px-4 py-2.5 text-sm text-[#1F2A38] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#065698]/40 focus:border-[#065698]";
 
   return (
     <div className="flex min-h-screen flex-col bg-white" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -142,19 +142,19 @@ export default function Discussions() {
         }}
       >
         <div className="mx-auto max-w-[1200px]">
-          <nav className="mb-4 text-sm text-[#0E2A4D]/70">
+          <nav className="mb-4 text-sm text-[#065698]/70">
             <Link to="/forum" className="hover:underline">Forum</Link> / Discussions
           </nav>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-[#0E2A4D] md:text-4xl">Discussions</h1>
-              <p className="mt-2 max-w-xl text-[#0E2A4D]/75">
+              <h1 className="text-3xl font-bold text-[#065698] md:text-4xl">Discussions</h1>
+              <p className="mt-2 max-w-xl text-[#065698]/75">
                 Ask questions, share what worked, and learn from other job seekers and employers.
               </p>
             </div>
             <button
               onClick={() => setShowForm((v) => !v)}
-              className="flex items-center gap-2 rounded-full bg-[#F2A93B] px-5 py-2.5 text-sm font-semibold text-[#16233A] transition hover:bg-[#E39C2E] focus:outline-none focus:ring-2 focus:ring-[#0E2A4D]/40"
+              className="flex items-center gap-2 rounded-full bg-[#F2A93B] px-5 py-2.5 text-sm font-semibold text-[#16233A] transition hover:bg-[#E39C2E] focus:outline-none focus:ring-2 focus:ring-[#065698]/40"
             >
               {showForm ? <FiX /> : <FiPlus />}
               {showForm ? "Cancel" : "Start a discussion"}
@@ -170,7 +170,7 @@ export default function Discussions() {
             onSubmit={createThread}
             className="mb-10 space-y-4 rounded-3xl border border-[#E4E9EF] bg-[#F6F8FB] p-6"
           >
-            <h2 className="text-lg font-semibold text-[#0E2A4D]">New discussion</h2>
+            <h2 className="text-lg font-semibold text-[#065698]">New discussion</h2>
             <input
               className={inputCls}
               placeholder="What do you want to ask or share?"
@@ -197,7 +197,7 @@ export default function Discussions() {
               </select>
               <button
                 type="submit"
-                className="rounded-full bg-[#0E2A4D] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A2140]"
+                className="rounded-full bg-[#065698] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#044274]"
               >
                 Post discussion
               </button>
@@ -214,7 +214,7 @@ export default function Discussions() {
                 onClick={() => setCategory(c)}
                 className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
                   category === c
-                    ? "border-[#0E2A4D] bg-[#0E2A4D] text-white"
+                    ? "border-[#065698] bg-[#065698] text-white"
                     : "border-[#E4E9EF] bg-white text-slate-600 hover:bg-[#F6F8FB]"
                 }`}
               >
@@ -260,7 +260,7 @@ export default function Discussions() {
                 <div className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0E2A4D] text-xs font-bold text-[#F2A93B]"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#065698] text-xs font-bold text-[#F2A93B]"
                   >
                     {initials(t.author)}
                   </span>
@@ -278,7 +278,7 @@ export default function Discussions() {
                       aria-expanded={open}
                       className="mt-2 flex w-full items-start justify-between gap-3 text-left"
                     >
-                      <span className="text-lg font-semibold leading-snug text-[#0E2A4D]">{t.title}</span>
+                      <span className="text-lg font-semibold leading-snug text-[#065698]">{t.title}</span>
                       <FiChevronDown className={`mt-1.5 shrink-0 text-slate-400 transition ${open ? "rotate-180" : ""}`} />
                     </button>
 
@@ -289,14 +289,14 @@ export default function Discussions() {
                     <div className="mt-3 flex items-center gap-5 text-sm text-slate-500">
                       <button
                         onClick={() => like(t.id)}
-                        className="flex items-center gap-1.5 hover:text-[#0E2A4D]"
+                        className="flex items-center gap-1.5 hover:text-[#065698]"
                         aria-label={`Like discussion, ${t.likes} likes`}
                       >
                         <FiThumbsUp /> {t.likes}
                       </button>
                       <button
                         onClick={() => setOpenId(open ? null : t.id)}
-                        className="flex items-center gap-1.5 hover:text-[#0E2A4D]"
+                        className="flex items-center gap-1.5 hover:text-[#065698]"
                       >
                         <FiMessageSquare /> {t.replies.length} {t.replies.length === 1 ? "reply" : "replies"}
                       </button>
@@ -309,7 +309,7 @@ export default function Discussions() {
                         )}
                         {t.replies.map((r) => (
                           <div key={r.id}>
-                            <p className="text-sm font-semibold text-[#0E2A4D]">
+                            <p className="text-sm font-semibold text-[#065698]">
                               {r.author} <span className="font-normal text-slate-400">{r.time}</span>
                             </p>
                             <p className="mt-1 text-[15px] leading-relaxed text-slate-600">{r.text}</p>
@@ -325,7 +325,7 @@ export default function Discussions() {
                           />
                           <button
                             onClick={() => addReply(t.id)}
-                            className="shrink-0 rounded-full bg-[#0E2A4D] px-5 text-sm font-semibold text-white hover:bg-[#0A2140]"
+                            className="shrink-0 rounded-full bg-[#065698] px-5 text-sm font-semibold text-white hover:bg-[#044274]"
                           >
                             Reply
                           </button>

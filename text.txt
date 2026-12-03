@@ -3,7 +3,7 @@ const getUserDetails = async (e) => {
 
     try {
       // Send the data to the backend
-      const response = await axios.post("http://localhost:5000/Api/SignUp", {
+      const response = await axios.post("http://localhost:5001//Api/SignUp", {
         fullName,
         Email,
         password
@@ -39,7 +39,7 @@ const Home = () => {
   useEffect(() => {
     // Simulate fetching user data (replace with actual API call)
     const fetchUserData = async () => {
-      const response = await axios.get("http://localhost:5000/Api/users"); // Example user endpoint
+      const response = await axios.get("http://localhost:5001//Api/users"); // Example user endpoint
       setUser(response.data);
     };
 
@@ -63,7 +63,7 @@ const Home = () => {
       formData.append("specialization", specialization);
       formData.append("cv", cv); // Append CV file
 
-      const response = await axios.post("http://localhost:5000/Api/users", formData, {
+      const response = await axios.post("http://localhost:5001//Api/users", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -104,7 +104,7 @@ const Home = () => {
       const formData = new FormData();
       formData.append("cv", cv); // Append updated CV file
 
-      const response = await axios.put("http://localhost:5000/Api/users/update-cv", formData, {
+      const response = await axios.put("http://localhost:5001//Api/users/update-cv", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -336,7 +336,7 @@ const handleCvUpdate = async (e) => {
       const formData = new FormData();
       formData.append("cv", cv); // Append updated CV file
 
-      const response = await axios.put("http://localhost:5000/Api/users/${userId}/cv", formData, {
+      const response = await axios.put("http://localhost:5001//Api/users/${userId}/cv", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },

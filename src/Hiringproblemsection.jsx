@@ -41,14 +41,14 @@ const HiringProblemSection = () => {
   return (
     <section id="problem" className="el-sec pb-sec">
       <style>{`
-        .pb-sec{background:#F6F8FB;overflow:hidden}
+        .pb-sec{--brand:#065698;--brand-dark:#044274;background:#F6F8FB;overflow:hidden}
         .pb-grid{display:grid;gap:56px;align-items:center}
         @media(min-width:1024px){.pb-grid{grid-template-columns:1fr 1.15fr}}
         .pb-h{font-size:clamp(36px,4.6vw,60px);line-height:1.04;font-weight:700}
-        .pb-hl{color:#2E9FA6}
+        .pb-hl{color:var(--brand)}
         .pb-p{color:#5F6F85;font-size:17px;line-height:1.7;max-width:480px;margin-top:24px}
         .pb-note{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #E4EAF2;border-radius:16px;padding:18px 20px;max-width:360px;margin-top:28px;box-shadow:0 8px 24px -16px rgba(15,27,51,.2)}
-        .pb-note i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#E3F3F4;color:#2E9FA6;flex-shrink:0}
+        .pb-note i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#E6EFFC;color:var(--brand);flex-shrink:0}
         .pb-note b{font-size:15px;color:#0F1B33;line-height:1.35}
         .pb-stats{display:grid;grid-template-columns:1fr 1fr;max-width:380px;margin-top:24px;background:#fff;border:1px solid #E4EAF2;border-radius:16px;overflow:hidden}
         .pb-stats div{padding:20px}
@@ -88,9 +88,9 @@ const HiringProblemSection = () => {
         /* mini schedule form */
         .pb-lab{font-size:10.5px;font-weight:600;color:#5F6F85;margin:12px 0 5px}
         .pb-inp{border:1px solid #E1E8F2;border-radius:8px;padding:8px 10px;font-size:12px;color:#8A97A8;display:flex;justify-content:space-between;align-items:center}
-        .pb-caret{width:1.5px;height:13px;background:#5B4BF0;animation:pb-blink 1s steps(1) infinite}
+        .pb-caret{width:1.5px;height:13px;background:var(--brand);animation:pb-blink 1s steps(1) infinite}
         @keyframes pb-blink{50%{opacity:0}}
-        .pb-sbtn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:7px;background:#5B4BF0;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:9px;opacity:.55;animation:pb-wait 2.4s ease-in-out infinite}
+        .pb-sbtn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:9px;opacity:.55;animation:pb-wait 2.4s ease-in-out infinite}
         @keyframes pb-wait{50%{opacity:.9}}
         .pb-stuck{position:absolute;top:-12px;right:12px;background:#FDECEC;color:#C62828;font-size:10.5px;font-weight:700;border-radius:999px;padding:4px 10px;animation:pb-wobble 3s ease-in-out infinite}
         @keyframes pb-wobble{0%,100%{rotate:0deg}25%{rotate:-3deg}75%{rotate:3deg}}
@@ -118,7 +118,7 @@ const HiringProblemSection = () => {
         .pb-editors em{margin-left:8px;font-style:normal;font-size:10.5px;color:#8A97A8;align-self:center}
 
         /* toast */
-        .c-toast{opacity:0;background:#0E2A4D;color:#fff;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:600;display:flex;gap:10px;align-items:center}
+        .c-toast{opacity:0;background:var(--brand);color:#fff;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:600;display:flex;gap:10px;align-items:center}
         .pb-stage.in .c-toast{animation:pb-in .7s .9s forwards}
         .c-toast span{animation:pb-toast 3.2s ease both;display:block}
         .c-toast i{width:8px;height:8px;border-radius:50%;background:#F2A93B;flex-shrink:0}
@@ -204,7 +204,7 @@ const HiringProblemSection = () => {
                 <div className="pb-chip go">Josphine Maina<small>Operations Coord.</small></div>
               </div>
               <div className="pb-col">
-                <h6>Under Review <span style={{ color: "#1F5BFF" }}>347</span></h6>
+                <h6>Under Review <span style={{ color: "#065698" }}>347</span></h6>
                 <div className="pb-chip">Francis Wasonga<small>BRANCH MANAGER</small></div>
                 <div className="pb-chip">Euster Anyula<small>BRANCH MANAGER</small></div>
               </div>
@@ -228,7 +228,7 @@ const HiringProblemSection = () => {
             </div>
             <div className="pb-xl"><span /><span className="hot" /><span /></div>
             <div className="pb-editors">
-              <b style={{ background: "#F2A93B" }}>A</b><b style={{ background: "#7C5CD6" }}>K</b><b style={{ background: "#1F5BFF" }}>F</b>
+              <b style={{ background: "#F2A93B" }}>A</b><b style={{ background: "#7C5CD6" }}>K</b><b style={{ background: "#065698" }}>F</b>
               <em>3 people editing</em>
             </div>
           </div>

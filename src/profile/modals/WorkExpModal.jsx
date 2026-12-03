@@ -3,6 +3,8 @@ import { Icon } from "../shared/Icons";
 import { INDUSTRIES } from "../shared/constants";
 import { buildDurationText, formatMonthYear, totalWorkedText } from "../shared/utils";
 import { Modal, MF, FL, Inp, Sel, AddBtn, FieldError, inputCls } from "../shared/ui";
+import CurrencyAmountInput from "../shared/CurrencyAmountInput";
+import { DEFAULT_CURRENCY, isCurrency, splitLegacySalary } from "../shared/currency";
 import CvAutofillBanner from "../cv/CvAutofillBanner";
 
 const MONTH_IDX = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
@@ -27,11 +29,15 @@ const parseDuration = (durationStr) => {
 
 export default function WorkExpModal({ entry = {}, index, isNew, existing = [], onClose, onSave, onDelete, saving }) {
   const initial = parseDuration(entry?.duration);
+  // older entries stored the salary as text like "KES 80,000": split it into currency + amount
+  const legacy = splitLegacySalary(entry?.salary);
+  const startCurrency = isCurrency(entry?.salaryCurrency) ? entry.salaryCurrency : legacy.currency || DEFAULT_CURRENCY;
+  const startAmount = isCurrency(entry?.salaryCurrency) ? String(entry?.salary ?? "") : legacy.amount;
 
   const [local, setLocal] = useState({
     industry: entry?.industry || "", company: entry?.company || "", position: entry?.position || "",
-    duration: entry?.duration || "", responsibilities: entry?.responsibilities || [], salary: entry?.salary || "",
-    ...entry,
+    duration: entry?.duration || "", responsibilities: entry?.responsibilities || [],
+    ...entry, salary: startAmount, salaryCurrency: startCurrency,
   });
   const [errors, setErrors] = useState({});
   const [startDate, setStartDate] = useState(initial.startDate || "");
@@ -165,7 +171,8 @@ export default function WorkExpModal({ entry = {}, index, isNew, existing = [], 
       </MF>
 
       <MF label="Current/Last Salary per month (optional)">
-        <Inp type="text" placeholder="e.g. KES 80,000" value={local.salary || ""} onChange={(e) => ch("salary", e.target.value)} />
+        <CurrencyAmountInput placeholder="e.g. 80,000" amount={local.salary} currency={local.salaryCurrency}
+          onAmount={(v) => ch("salary", v)} onCurrency={(v) => ch("salaryCurrency", v)} />
       </MF>
 
       {!isNew && (
