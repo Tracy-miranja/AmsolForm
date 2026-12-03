@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import api from "../../api/axiosInstance";
+import LocationInput from "./LocationInput";
 
 const CURRENCIES = [
   ["KES", "KES – Kenyan shilling"],
@@ -99,9 +100,13 @@ const PostJob = () => {
             <input className="ep-in" value={f.title} onChange={set("title")} placeholder="e.g. Senior Accountant" />
           </label>
 
-          <label className="ep-field">Location
-            <input className="ep-in" value={f.place} onChange={set("place")} placeholder="e.g. Nairobi, Kenya" />
-          </label>
+          <div className="ep-field">
+            <span>Location</span>
+            <LocationInput
+              value={f.place}
+              onChange={(place) => setF((s) => ({ ...s, place }))}
+            />
+          </div>
 
           <label className="ep-field">Employment type
             <select className="ep-in" value={f.employmentType} onChange={set("employmentType")}>
