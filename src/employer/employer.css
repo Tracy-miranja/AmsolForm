@@ -157,3 +157,7 @@
 
 .ed-alert-x { background:none; border:0; color:#7a5200; cursor:pointer; padding:4px; display:grid; place-items:center; border-radius:6px; }
 .ed-alert-x:hover { background:rgba(122,82,0,.12); }
+
+.ep-salary { display: flex; gap: 8px; }
+.ep-salary select { flex: 0 0 150px; }
+.ep-salary input { flex: 1; min-width: 0; }
